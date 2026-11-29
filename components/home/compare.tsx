@@ -1,88 +1,59 @@
-"use client";
-
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
-import { pillars } from "../../lib/site";
-import { Reveal, SplitReveal } from "../motion/reveal";
+import { Check, X } from "lucide-react";
+import { Reveal } from "../motion/reveal";
 
 const without = [
-  { role: "A web designer", pain: "who disappears after launch" },
-  { role: "A hosting company", pain: "with a ticket queue and no context" },
-  { role: "An IT person", pain: "who doesn't touch the website" },
-  { role: "A marketing freelancer", pain: "who can't change the code" },
+  "A web designer who disappears after launch",
+  "A hosting company with a ticket queue and no context",
+  "An IT person who doesn't touch the website",
+  "A marketing freelancer who can't change the code",
 ];
 
-/** "Four vendors vs. one team" — the old way gets struck through as you scroll. */
+const withUs = [
+  "One team that designed, built and knows your site",
+  "Hosting, backups and monitoring run by the same people",
+  "Email, workspace and day-to-day fixes handled",
+  "SEO and growth work that can ship code the same day",
+];
+
+/** "Four vendors vs. one team", side by side. */
 export function Compare() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.75", "end 0.35"] });
-
   return (
-    <section className="relative bg-ink px-6 pb-32 pt-16 md:px-10 md:pb-48 md:pt-20">
+    <section className="border-t border-line px-6 py-24 md:px-10 md:py-32">
       <div className="mx-auto max-w-site">
-        <p className="eyebrow mb-8">(05) — The difference</p>
-        <SplitReveal
-          as="h2"
-          text={"Stop managing\n*four* agencies."}
-          className="text-display-sm font-medium tracking-[-0.045em]"
-        />
+        <p className="eyebrow">The difference</p>
+        <h2 className="mt-3 max-w-[60rem] text-display-sm font-semibold tracking-[-0.035em]">
+          Stop managing four agencies.
+        </h2>
 
-        <div ref={ref} className="mt-20 grid gap-6 md:grid-cols-2">
-          <div className="rounded-[2.4rem] border border-line p-8 md:p-12">
-            <p className="eyebrow mb-8">The usual way</p>
-            <ul>
-              {without.map((w, i) => (
-                <Strike key={w.role} i={i} progress={scrollYProgress} role={w.role} pain={w.pain} />
-              ))}
-            </ul>
-            <p className="mt-8 text-sm text-bone/55">4 invoices · 4 logins · 4 people blaming each other</p>
-          </div>
-
-          <Reveal className="relative overflow-hidden rounded-[2.4rem] bg-ember p-8 text-ink md:p-12">
-            <p className="eyebrow mb-8 !text-ink/60">The Quadcydle way</p>
-            <p className="text-5xl font-medium leading-[1.02] tracking-[-0.04em] md:text-6xl">
-              One team that owns the whole loop — and picks up the phone.
-            </p>
-            <ul className="mt-10 grid grid-cols-2 gap-3">
-              {pillars.map((p) => (
-                <li key={p.id} className="flex items-center gap-3 rounded-full bg-ink/10 px-4 py-3 text-md font-medium">
-                  <span className="font-mono text-xs opacity-60">{p.index}</span>
-                  {p.title}
+        <div className="mt-14 grid gap-4 md:grid-cols-2">
+          <Reveal className="card p-7 md:p-8">
+            <p className="text-sm font-medium text-grey">The usual way</p>
+            <ul className="mt-6 space-y-4">
+              {without.map((t) => (
+                <li key={t} className="flex gap-3 text-md text-bone/55">
+                  <X size={18} className="mt-0.5 shrink-0 text-grey" aria-hidden />
+                  {t}
                 </li>
               ))}
             </ul>
-            <p className="mt-8 text-sm text-ink/70">1 plan · 1 invoice · 1 person accountable</p>
+            <p className="mt-8 border-t border-line pt-6 text-sm text-grey">4 invoices · 4 logins · 4 people to chase</p>
+          </Reveal>
+
+          <Reveal delay={0.05} className="card relative overflow-hidden border-white/15 bg-ink-100 p-7 md:p-8">
+            <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+            <p className="text-sm font-medium text-bone">With Quadcydle</p>
+            <ul className="mt-6 space-y-4">
+              {withUs.map((t) => (
+                <li key={t} className="flex gap-3 text-md text-bone/90">
+                  <Check size={18} className="mt-0.5 shrink-0 text-lime" aria-hidden />
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-8 border-t border-line pt-6 text-sm text-grey">1 plan · 1 invoice · 1 person accountable</p>
           </Reveal>
         </div>
       </div>
     </section>
-  );
-}
-
-function Strike({
-  i,
-  progress,
-  role,
-  pain,
-}: {
-  i: number;
-  progress: ReturnType<typeof useScroll>["scrollYProgress"];
-  role: string;
-  pain: string;
-}) {
-  const scaleX = useTransform(progress, [i * 0.22, i * 0.22 + 0.25], [0, 1]);
-  const opacity = useTransform(progress, [i * 0.22, i * 0.22 + 0.25], [1, 0.35]);
-  return (
-    <li className="border-b border-line py-5 last:border-0">
-      <motion.div style={{ opacity }} className="relative inline-block">
-        <p className="text-3xl font-medium tracking-[-0.02em] md:text-4xl">{role}</p>
-        <p className="mt-1 text-md text-bone/50">{pain}</p>
-        <motion.span
-          aria-hidden
-          className="absolute left-0 right-0 top-[1.6rem] h-[2px] origin-left bg-ember md:top-[2rem]"
-          style={{ scaleX }}
-        />
-      </motion.div>
-    </li>
   );
 }

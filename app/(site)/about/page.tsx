@@ -58,9 +58,9 @@ export default function About() {
           <SplitReveal
             as="h2"
             text={"Four pillars,\n*one* name."}
-            className="text-display-sm font-medium tracking-[-0.045em]"
+            className="text-display-sm font-semibold tracking-[-0.03em]"
           />
-          <div className="mt-16 grid gap-px overflow-hidden rounded-[2.4rem] border border-line bg-line md:grid-cols-4">
+          <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-4">
             {pillars.map((p, i) => (
               <Reveal key={p.id} delay={i * 0.08} className="flex min-h-[36rem] flex-col justify-between bg-ink p-8 md:p-10">
                 <span className="font-mono text-sm" style={{ color: p.color }}>
@@ -68,7 +68,7 @@ export default function About() {
                 </span>
                 <PillarArt id={p.id} color={p.color} className="mx-auto my-6 w-full max-w-[26rem]" />
                 <div>
-                  <h3 className="text-6xl font-medium tracking-[-0.05em]">{p.title}</h3>
+                  <h3 className="text-5xl font-semibold tracking-[-0.03em]">{p.title}</h3>
                   <p className="mt-4 text-md leading-relaxed text-bone/55">{p.summary}</p>
                 </div>
               </Reveal>
@@ -86,7 +86,7 @@ export default function About() {
             {values.map((v, i) => (
               <Reveal as="li" key={v.title} delay={i * 0.05} className="grid gap-4 border-b border-line py-10 md:grid-cols-[auto_1fr_1.2fr] md:items-baseline md:gap-16">
                 <span className="font-mono text-sm text-bone/55">0{i + 1}</span>
-                <h3 className="text-5xl font-medium tracking-[-0.04em] md:text-6xl">{v.title}</h3>
+                <h3 className="text-5xl font-medium tracking-[-0.03em] md:text-6xl">{v.title}</h3>
                 <p className="text-lg leading-relaxed text-bone/60">{v.body}</p>
               </Reveal>
             ))}

@@ -44,7 +44,7 @@ export function CookieConsent() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 40, opacity: 0 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-x-4 bottom-4 z-[80] mx-auto flex max-w-[64rem] flex-col gap-4 rounded-[2rem] border border-line bg-ink-50/95 p-6 backdrop-blur-xl md:flex-row md:items-center md:justify-between"
+          className="fixed inset-x-4 bottom-4 z-[80] mx-auto flex max-w-[64rem] flex-col gap-4 rounded-2xl border border-line bg-ink-50/95 p-6 backdrop-blur-xl md:flex-row md:items-center md:justify-between"
         >
           <p className="text-sm leading-relaxed text-bone/70">
             We&apos;d like to use Google Analytics cookies to understand how the site is used. No ads, no selling data.
@@ -58,7 +58,7 @@ export function CookieConsent() {
             </button>
             <button
               onClick={() => choose("granted")}
-              className="rounded-full bg-bone px-5 py-2.5 text-sm font-medium text-ink hover:bg-ember"
+              className="group btn-primary"
             >
               Accept
             </button>

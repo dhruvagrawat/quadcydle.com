@@ -15,7 +15,7 @@ export type CheckItem = {
 export const badge: Record<CheckItem["status"], { label: string; cls: string; dot: string }> = {
   pass: { label: "Good", cls: "text-lime", dot: "#C9F24B" },
   warn: { label: "Improve", cls: "text-[#FFB020]", dot: "#FFB020" },
-  fail: { label: "Fix", cls: "text-ember", dot: "#FF5A1F" },
+  fail: { label: "Fix", cls: "text-ember", dot: "#F26B3A" },
   info: { label: "Info", cls: "text-bone/60", dot: "rgba(237,234,227,0.4)" },
 };
 

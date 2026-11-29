@@ -102,7 +102,7 @@ export function SerpPreview() {
 <meta name="twitter:description" content="${esc(desc)}" />
 <meta name="twitter:image" content="${esc(image)}" />`;
 
-  const field = "w-full rounded-2xl border border-line bg-ink px-5 py-4 text-md text-bone placeholder:text-bone/30 focus:border-ember focus:outline-none";
+  const field = "w-full rounded-2xl border border-line bg-ink px-5 py-4 text-md text-bone placeholder:text-bone/30 focus:border-white/40 focus:outline-none";
 
   return (
     <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr]">
@@ -150,7 +150,7 @@ export function SerpPreview() {
             </div>
           </div>
           {/* Google renders results on white, so the preview does too. */}
-          <div className={classNames("rounded-[1.6rem] bg-white p-6 text-left", device === "mobile" ? "mx-auto max-w-[40rem]" : "max-w-[68rem]")} style={{ fontFamily: "Arial, sans-serif" }}>
+          <div className={classNames("rounded-xl bg-white p-6 text-left", device === "mobile" ? "mx-auto max-w-[40rem]" : "max-w-[68rem]")} style={{ fontFamily: "Arial, sans-serif" }}>
             <div className="flex items-center gap-3">
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#f1f3f4] text-[11px] font-bold text-[#5f6368]">
                 {site.slice(0, 1).toUpperCase() || "•"}
@@ -170,7 +170,7 @@ export function SerpPreview() {
 
         <div>
           <p className="eyebrow mb-4">Social share card</p>
-          <div className="overflow-hidden rounded-[1.6rem] border border-line bg-ink-50">
+          <div className="overflow-hidden rounded-xl border border-line bg-ink-50">
             {image ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={image} alt="" className="aspect-[1.91/1] w-full bg-ink-100 object-cover" onError={(e) => (e.currentTarget.style.opacity = "0.2")} />
@@ -199,7 +199,7 @@ export function SerpPreview() {
               {copied ? "Copied ✓" : "Copy code"}
             </button>
           </div>
-          <pre className="max-h-[36rem] overflow-auto rounded-[1.6rem] border border-line bg-ink p-6 font-mono text-xs leading-relaxed text-bone/75" data-lenis-prevent>
+          <pre className="max-h-[36rem] overflow-auto rounded-xl border border-line bg-ink p-6 font-mono text-xs leading-relaxed text-bone/75" data-lenis-prevent>
             {code}
           </pre>
         </div>

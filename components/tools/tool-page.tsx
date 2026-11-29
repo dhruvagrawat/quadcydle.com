@@ -62,7 +62,7 @@ export function ToolPage({
           <div>
             <p className="eyebrow mb-6">How to use the results</p>
             <p className="text-4xl font-medium leading-tight tracking-[-0.03em]">A plain-English guide</p>
-            <Link href={tool.service.href} className="link-underline mt-8 inline-block text-md text-ember">
+            <Link href={tool.service.href} className="link-underline mt-8 inline-block text-md text-bone">
               {tool.service.title} →
             </Link>
           </div>
@@ -98,11 +98,11 @@ export function ToolPage({
             {tools
               .filter((t) => t.slug !== tool.slug)
               .map((t) => (
-                <Link key={t.slug} href={`/tools/${t.slug}`} className="group rounded-[2rem] border border-line bg-ink-50 p-8 transition-colors hover:border-bone/30">
+                <Link key={t.slug} href={`/tools/${t.slug}`} className="group rounded-2xl border border-line bg-ink-50 p-8 transition-colors hover:border-bone/30">
                   <span className="flex h-12 w-12 items-center justify-center rounded-full text-ink" style={{ background: t.color }}>
                     <ToolIcon name={t.icon} size={20} />
                   </span>
-                  <span className="mt-6 block text-2xl font-medium tracking-[-0.02em] transition-colors group-hover:text-ember">{t.title}</span>
+                  <span className="mt-6 block text-2xl font-medium tracking-[-0.02em] transition-colors group-hover:text-white">{t.title}</span>
                   <span className="mt-2 block text-sm leading-relaxed text-bone/55">{t.short}</span>
                 </Link>
               ))}

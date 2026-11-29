@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PostCover } from "../../../../components/blog/post-cover";
 import { ArticleAside } from "../../../../components/blog/toc";
-import { Parallax } from "../../../../components/motion/parallax";
 import { Reveal, SplitReveal } from "../../../../components/motion/reveal";
 import { allPosts, getPostBySlug, getRelatedPosts } from "../../../../lib/blog";
 import { prepareArticle } from "../../../../lib/blog/links";
@@ -100,23 +99,15 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             as="h1"
             text={post.title}
             stagger={0.03}
-            className="text-5xl font-medium leading-[0.98] tracking-[-0.045em] md:text-8xl"
+            className="text-5xl font-medium leading-[0.98] tracking-[-0.03em] md:text-6xl"
           />
           <p className="mt-10 max-w-[72rem] text-xl leading-relaxed text-bone/60">{post.excerpt}</p>
           <p className="mt-8 flex flex-wrap items-center gap-3 text-sm text-bone/50">
-            <span className="h-px w-10 bg-ember" />
             {post.author.name} · {date} · {post.readTime}
           </p>
         </div>
       </section>
 
-      <div className="px-6 pb-16 md:px-10 md:pb-24">
-        <Reveal className="mx-auto aspect-[16/9] max-w-site overflow-hidden rounded-[2.4rem] bg-ink-100 md:aspect-[2/1]">
-          <Parallax speed={0.08} className="h-[116%] -translate-y-[8%]">
-            <PostCover post={post} size="lg" />
-          </Parallax>
-        </Reveal>
-      </div>
 
       <div className="px-6 pb-24 md:px-10">
         <div className="mx-auto grid max-w-site gap-12 md:grid-cols-[1fr_3fr] md:gap-16">
@@ -136,7 +127,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             </div>
 
             {services.length > 0 && (
-              <div className="mt-16 rounded-[2rem] border border-line bg-ink-50 p-8 md:p-10">
+              <div className="mt-16 rounded-2xl border border-line bg-ink-50 p-8 md:p-10">
                 <p className="eyebrow mb-2">Need a hand with this?</p>
                 <p className="text-3xl font-medium tracking-[-0.02em]">We do this every day.</p>
                 <ul className="mt-8 border-t border-line">
@@ -146,7 +137,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                         <span className="flex items-center gap-4">
                           <span className="h-2.5 w-2.5 rounded-full" style={{ background: s.pillar.color }} />
                           <span>
-                            <span className="block text-lg transition-colors group-hover:text-ember">{s.title}</span>
+                            <span className="block text-lg transition-colors group-hover:text-white">{s.title}</span>
                             <span className="block text-sm text-bone/55">{s.desc}</span>
                           </span>
                         </span>
@@ -159,7 +150,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                 </ul>
                 <Link
                   href="/contact"
-                  className="mt-8 inline-flex rounded-full bg-ember px-7 py-4 text-md font-medium text-ink transition-colors hover:bg-bone"
+                  className="group btn-primary mt-8"
                 >
                   Start a project →
                 </Link>
@@ -168,18 +159,18 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
 
             <nav aria-label="More articles" className="mt-16 grid gap-4 md:grid-cols-2">
               {older && (
-                <Link href={`/blog/${older.slug}`} className="group rounded-[2rem] border border-line p-6 transition-colors hover:border-bone/30">
+                <Link href={`/blog/${older.slug}`} className="group rounded-2xl border border-line p-6 transition-colors hover:border-white/15">
                   <span className="eyebrow">← Previous</span>
-                  <span className="mt-3 block text-xl leading-snug transition-colors group-hover:text-ember">{older.title}</span>
+                  <span className="mt-3 block text-xl leading-snug transition-colors group-hover:text-white">{older.title}</span>
                 </Link>
               )}
               {newer && (
                 <Link
                   href={`/blog/${newer.slug}`}
-                  className="group rounded-[2rem] border border-line p-6 text-right transition-colors hover:border-bone/30 md:col-start-2"
+                  className="group rounded-2xl border border-line p-6 text-right transition-colors hover:border-bone/30 md:col-start-2"
                 >
                   <span className="eyebrow">Next →</span>
-                  <span className="mt-3 block text-xl leading-snug transition-colors group-hover:text-ember">{newer.title}</span>
+                  <span className="mt-3 block text-xl leading-snug transition-colors group-hover:text-white">{newer.title}</span>
                 </Link>
               )}
             </nav>
@@ -196,14 +187,14 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                 <Link
                   key={r.slug}
                   href={`/blog/${r.slug}`}
-                  className="group flex flex-col overflow-hidden rounded-[2rem] border border-line bg-ink-50 transition-colors hover:border-bone/30"
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-ink-50 transition-colors hover:border-white/15"
                 >
                   <div className="aspect-[16/9] overflow-hidden bg-ink-100">
-                    <PostCover post={r} size="sm" className="transition-transform duration-[1.2s] ease-expo group-hover:scale-105" />
+                    <PostCover post={r} size="sm" />
                   </div>
                   <div className="flex flex-1 flex-col justify-between gap-8 p-8">
-                    <span className="font-mono text-xs uppercase tracking-widest text-bone/55">{r.category}</span>
-                    <span className="text-2xl font-medium leading-tight tracking-[-0.02em] transition-colors group-hover:text-ember">
+                    <span className="text-xs text-grey">{r.category}</span>
+                    <span className="text-2xl font-medium leading-tight tracking-[-0.02em] transition-colors group-hover:text-white">
                       {r.title}
                     </span>
                     <span className="text-sm text-bone/55">{r.readTime} →</span>

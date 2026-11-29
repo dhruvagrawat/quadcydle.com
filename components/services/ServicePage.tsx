@@ -121,7 +121,7 @@ function FeatureCard({ feature, accent, index }: { feature: Feature; accent: str
           const r = e.currentTarget.getBoundingClientRect();
           setPos({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 });
         }}
-        className="group relative h-full overflow-hidden rounded-[2rem] border border-line bg-ink-50 p-8 md:p-10"
+        className="group relative h-full overflow-hidden rounded-2xl border border-line bg-ink-50 p-8 md:p-10"
       >
         <div
           aria-hidden
@@ -181,7 +181,7 @@ function Process({ steps, accent }: { steps: ProcessStep[]; accent: string }) {
   );
 }
 
-function FAQAccordion({ items, accent }: { items: FAQItem[]; accent: string }) {
+function FAQAccordion({ items }: { items: FAQItem[]; accent?: string }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
     <ul className="border-t border-line">
@@ -192,12 +192,11 @@ function FAQAccordion({ items, accent }: { items: FAQItem[]; accent: string }) {
             <button
               onClick={() => setOpen(isOpen ? null : i)}
               aria-expanded={isOpen}
-              className="flex w-full items-center justify-between gap-6 py-7 text-left"
+              className="flex w-full items-center justify-between gap-6 py-5 text-left"
             >
-              <span className="text-xl font-medium tracking-[-0.01em] md:text-2xl">{item.question}</span>
+              <span className="text-lg font-medium">{item.question}</span>
               <span
-                className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line transition-colors duration-500"
-                style={isOpen ? { background: accent, borderColor: accent, color: "#0A0A0B" } : undefined}
+                className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-line text-grey"
               >
                 <span className="absolute h-px w-4 bg-current" />
                 <span
@@ -229,15 +228,15 @@ function FAQAccordion({ items, accent }: { items: FAQItem[]; accent: string }) {
 function SectionTitle({ eyebrow, title }: { eyebrow: string; title: string }) {
   return (
     <div>
-      <p className="eyebrow mb-6">{eyebrow}</p>
-      <SplitReveal as="h2" text={title} className="text-6xl font-medium tracking-[-0.045em] md:text-7xl" />
+      <p className="eyebrow mb-3">{eyebrow}</p>
+      <SplitReveal as="h2" text={title} className="text-display-sm font-semibold tracking-[-0.035em]" />
     </div>
   );
 }
 
 export function ServicePage({
   tag,
-  accentColor = "#FF5A1F",
+  accentColor,
   title,
   subtitle,
   stats,
@@ -251,8 +250,13 @@ export function ServicePage({
   ctaTitle = "Ready to get started?",
   ctaSubtitle = "Let's talk about your project. We'll put together a tailored plan and quote within 48 hours.",
   ctaHref = "/contact",
-  ctaLabel = "Get a free quote",
+  ctaLabel: rawCtaLabel = "Get a free quote",
 }: ServicePageProps) {
+  // Pages pass their own brand colour; the redesign keeps the page neutral and
+  // uses the pillar colour only for the small marker dot.
+  void accentColor;
+  const accent = "#EDEDEF";
+  const ctaLabel = rawCtaLabel.replace(/\s*[→↗]\s*$/, "");
   const play = useIntroDone();
   const pathname = usePathname();
   const pillar = pillars.find((p) => p.services.some((s) => s.href === pathname));
@@ -303,10 +307,6 @@ export function ServicePage({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {/* ─── HERO ─────────────────────────────────────────────────────── */}
       <section className="relative overflow-hidden px-6 pb-16 pt-[calc(var(--navigation-height)+6rem)] md:px-10 md:pb-24 md:pt-[calc(var(--navigation-height)+10rem)]">
-        <div
-          className="pointer-events-none absolute -right-[10%] -top-[25%] h-[70vh] w-[70vh] rounded-full opacity-20 blur-[7rem] md:blur-[14rem]"
-          style={{ background: accentColor }}
-        />
         <div className="relative mx-auto max-w-site">
           <motion.nav
             aria-label="Breadcrumb"
@@ -324,7 +324,7 @@ export function ServicePage({
             )}
             <span>/</span>
             <span className="flex items-center gap-2 text-bone/80">
-              <span className="h-2 w-2 rounded-full" style={{ background: accentColor }} />
+              <span className="h-2 w-2 rounded-sm" style={{ background: pillar?.color ?? accent }} />
               {tag}
             </span>
           </motion.nav>
@@ -335,7 +335,7 @@ export function ServicePage({
             play={play}
             delay={0.1}
             stagger={0.05}
-            className="max-w-[130rem] text-display-sm font-medium tracking-[-0.05em]"
+            className="max-w-[130rem] text-display-sm font-semibold tracking-[-0.03em]"
           />
 
           <motion.div
@@ -346,47 +346,17 @@ export function ServicePage({
           >
             <p className="max-w-[60rem] text-lg leading-relaxed text-bone/65 md:text-xl">{subtitle}</p>
             <div className="flex flex-wrap gap-3 md:justify-end">
-              <Magnetic>
-                <Link
-                  href={ctaHref}
-                  className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full px-8 py-5 text-md font-medium text-ink"
-                  style={{ background: accentColor }}
-                >
-                  <span className="absolute inset-0 translate-y-full rounded-full bg-bone transition-transform duration-500 ease-expo group-hover:translate-y-0" />
-                  <span className="relative"><RollText>{ctaLabel}</RollText></span>
-                  <ArrowUpRight size={16} className="relative" />
-                </Link>
-              </Magnetic>
+              <Link href={ctaHref} className="btn-primary">
+                {ctaLabel}
+              </Link>
               {pricing && pricing.length > 0 && (
-                <a
-                  href="#pricing"
-                  className="group inline-flex items-center rounded-full border border-line px-8 py-5 text-md text-bone/80 transition-colors hover:border-bone/40 hover:text-bone"
-                >
-                  <RollText>See pricing</RollText>
+                <a href="#pricing" className="btn-secondary">
+                  See pricing
                 </a>
               )}
             </div>
           </motion.div>
         </div>
-      </section>
-
-      {/* ─── HERO VISUAL (parallax) ────────────────────────────────────── */}
-      <section className="px-6 md:px-10">
-        <motion.div
-          ref={imageRef}
-          style={{ clipPath: clip }}
-          className="relative mx-auto aspect-[4/3] max-w-site overflow-hidden rounded-[2.4rem] border border-line sm:aspect-[16/9] md:aspect-[21/9]"
-        >
-          <motion.div className="absolute inset-0" style={{ y: imageY }}>
-            <ServiceVisual
-              service={service}
-              pillar={pillar}
-              accent={accentColor}
-              features={features}
-              renderIcon={(e) => <EmojiIcon emoji={e} size={16} />}
-            />
-          </motion.div>
-        </motion.div>
       </section>
 
       {/* ─── STATS ────────────────────────────────────────────────────── */}
@@ -399,7 +369,7 @@ export function ServicePage({
                 delay={i * 0.08}
                 className="border-b border-line py-10 pr-6 md:border-b-0 md:border-r md:px-8 md:first:pl-0 md:last:border-r-0"
               >
-                <Counter value={stat.value} className="block text-4xl font-medium tracking-[-0.045em] sm:text-6xl md:text-7xl" />
+                <Counter value={stat.value} className="block text-4xl font-medium tracking-[-0.03em] sm:text-6xl md:text-6xl" />
                 <p className="mt-3 text-sm text-bone/50">{stat.label}</p>
               </Reveal>
             ))}
@@ -413,7 +383,7 @@ export function ServicePage({
           <SectionTitle eyebrow="What's included" title={"Everything handled,\n*nothing* bolted on."} />
           <div className="mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {features.map((f, i) => (
-              <FeatureCard key={f.title} feature={f} accent={accentColor} index={i} />
+              <FeatureCard key={f.title} feature={f} accent={accent} index={i} />
             ))}
           </div>
         </div>
@@ -424,7 +394,7 @@ export function ServicePage({
         <section className="border-t border-line px-6 py-24 md:px-10 md:py-40">
           <div className="mx-auto max-w-site">
             <SectionTitle eyebrow="How it works" title={"From first call\nto *live.*"} />
-            <Process steps={process} accent={accentColor} />
+            <Process steps={process} accent={accent} />
           </div>
         </section>
       )}
@@ -442,16 +412,16 @@ export function ServicePage({
               {pricing.map((tier, i) => (
                 <Reveal key={tier.name} delay={i * 0.08} className="h-full">
                   <div
-                    className={`relative flex h-full flex-col overflow-hidden rounded-[2rem] border p-8 md:p-10 ${
+                    className={`relative flex h-full flex-col overflow-hidden rounded-2xl border p-8 md:p-10 ${
                       tier.highlighted ? "border-transparent text-ink" : "border-line bg-ink-50"
                     }`}
-                    style={tier.highlighted ? { background: accentColor } : undefined}
+                    style={tier.highlighted ? { background: accent } : undefined}
                   >
                     <div className="flex items-center justify-between">
                       <h3 className="text-xl font-medium">{tier.name}</h3>
                       {tier.badge && (
                         <span
-                          className={`rounded-full px-3 py-1 font-mono text-xs uppercase tracking-widest ${
+                          className={`rounded-md px-2 py-0.5 text-xs font-medium ${
                             tier.highlighted ? "bg-ink text-bone" : "bg-bone text-ink"
                           }`}
                         >
@@ -464,7 +434,7 @@ export function ServicePage({
                     </p>
 
                     <div className={`my-8 flex items-end gap-2 border-b pb-8 ${tier.highlighted ? "border-ink/15" : "border-line"}`}>
-                      <span className="text-7xl font-medium tracking-[-0.05em]">
+                      <span className="text-6xl font-semibold tracking-[-0.03em]">
                         {typeof tier.price === "number" ? `£${tier.price.toLocaleString("en-GB")}` : tier.price}
                       </span>
                       {tier.period && (
@@ -479,7 +449,7 @@ export function ServicePage({
                             size={16}
                             className="mt-0.5 shrink-0"
                             strokeWidth={1.5}
-                            style={{ color: tier.highlighted ? "#0A0A0B" : accentColor }}
+                            style={{ color: tier.highlighted ? "#0A0A0B" : accent }}
                           />
                           <span className={tier.highlighted ? "text-ink/80" : "text-bone/70"}>{f}</span>
                         </li>
@@ -488,12 +458,9 @@ export function ServicePage({
 
                     <Link
                       href={tier.href ?? "/contact"}
-                      className={`group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full py-4 text-md font-medium ${
-                        tier.highlighted ? "bg-ink text-bone" : "border border-line text-bone"
-                      }`}
+                      className={tier.highlighted ? "btn bg-ink text-bone hover:bg-ink-100" : "btn-secondary"}
                     >
-                      <RollText>{tier.cta}</RollText>
-                      <ArrowUpRight size={16} />
+                      {tier.cta.replace(/\s*[→↗]\s*$/, "")}
                     </Link>
                   </div>
                 </Reveal>
@@ -514,7 +481,7 @@ export function ServicePage({
                         </span>
                         <span className="flex items-center gap-4 text-md text-bone/60">
                           {a.price}
-                          <ArrowUpRight size={18} style={{ color: accentColor }} />
+                          <ArrowUpRight size={18} style={{ color: accent }} />
                         </span>
                       </Link>
                     </li>
@@ -546,7 +513,7 @@ export function ServicePage({
               </p>
             </div>
             <Reveal>
-              <FAQAccordion items={faq} accent={accentColor} />
+              <FAQAccordion items={faq} accent={accent} />
             </Reveal>
           </div>
         </section>
@@ -558,8 +525,8 @@ export function ServicePage({
           <div className="mx-auto max-w-site">
             <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <SectionTitle eyebrow="Guides" title={"Read before\nyou *decide.*"} />
-              <Link href="/blog" className="group inline-flex items-center gap-3 text-md text-bone/70 hover:text-bone">
-                <RollText>All articles</RollText> <span aria-hidden>→</span>
+              <Link href="/blog" className="btn-secondary self-start md:self-auto">
+                All articles
               </Link>
             </div>
             <div className="grid gap-4 md:grid-cols-3">
@@ -567,16 +534,16 @@ export function ServicePage({
                 <Reveal key={g.href} delay={i * 0.06} className="h-full">
                   <Link
                     href={g.href}
-                    className="group flex h-full flex-col justify-between gap-10 rounded-[2rem] border border-line bg-ink-50 p-8 transition-colors hover:border-bone/30"
+                    className="group flex h-full flex-col justify-between gap-10 rounded-2xl border border-line bg-ink-50 p-8 transition-colors hover:border-white/15"
                   >
-                    <span className="flex items-center justify-between font-mono text-xs uppercase tracking-widest text-bone/55">
+                    <span className="flex items-center justify-between text-xs text-grey">
                       {g.category}
                       <span>{g.readTime}</span>
                     </span>
-                    <span className="text-2xl font-medium leading-tight tracking-[-0.02em] transition-colors group-hover:text-ember">
+                    <span className="text-xl font-semibold leading-snug tracking-[-0.01em]">
                       {g.title}
                     </span>
-                    <span className="text-sm" style={{ color: accentColor }}>Read the guide →</span>
+                    <span className="text-sm text-bone/70 group-hover:text-bone">Read the guide →</span>
                   </Link>
                 </Reveal>
               ))}
@@ -586,25 +553,19 @@ export function ServicePage({
       )}
 
       {/* ─── CTA ──────────────────────────────────────────────────────── */}
-      <section className="px-6 pb-24 md:px-10 md:pb-32">
-        <Reveal className="relative mx-auto max-w-site overflow-hidden rounded-[2.4rem] p-10 text-ink md:p-20">
-          <div className="absolute inset-0" style={{ background: accentColor }} />
-          <div className="relative grid gap-10 md:grid-cols-[1.5fr_1fr] md:items-end">
-            <div>
-              <h2 className="text-6xl font-medium leading-[0.95] tracking-[-0.045em] md:text-7xl">{ctaTitle}</h2>
-              <p className="mt-6 max-w-[56rem] text-lg text-ink/70">{ctaSubtitle}</p>
-            </div>
-            <div className="md:justify-self-end">
-              <Magnetic>
-                <Link
-                  href={ctaHref}
-                  className="group inline-flex items-center gap-3 rounded-full bg-ink px-10 py-6 text-md font-medium text-bone"
-                >
-                  <RollText>{ctaLabel}</RollText>
-                  <ArrowUpRight size={16} />
-                </Link>
-              </Magnetic>
-            </div>
+      <section className="border-t border-line px-6 py-24 md:px-10 md:py-32">
+        <Reveal className="mx-auto grid max-w-site gap-8 md:grid-cols-[1.5fr_1fr] md:items-end">
+          <div>
+            <h2 className="text-display-sm font-semibold tracking-[-0.035em]">{ctaTitle}</h2>
+            <p className="mt-4 max-w-[56rem] text-lg text-bone/60">{ctaSubtitle}</p>
+          </div>
+          <div className="flex flex-wrap gap-3 md:justify-self-end">
+            <Link href={ctaHref} className="btn-primary">
+              {ctaLabel}
+            </Link>
+            <Link href="/pricing" className="btn-secondary">
+              Compare pricing
+            </Link>
           </div>
         </Reveal>
       </section>
@@ -619,11 +580,10 @@ export function ServicePage({
                 <li key={s.href}>
                   <Link
                     href={s.href}
-                    className="group inline-flex items-center gap-3 rounded-full border border-line px-6 py-3 text-md text-bone/70 transition-colors hover:border-bone/40 hover:text-bone"
+                    className="group btn-secondary"
                   >
                     <ServiceIcon name={s.icon} size={16} className="text-bone/55" />
-                    <RollText>{s.title}</RollText>
-                    <span aria-hidden style={{ color: pillar.color }}>↗</span>
+                    {s.title}
                   </Link>
                 </li>
               ))}

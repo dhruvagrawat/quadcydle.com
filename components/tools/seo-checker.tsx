@@ -41,13 +41,13 @@ export function SeoChecker() {
           </motion.p>
         )}
         {error && !loading && (
-          <motion.div key="e" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-10 rounded-[2rem] border border-ember/40 bg-ember/10 p-8 text-lg">
+          <motion.div key="e" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-10 rounded-2xl border border-white/15 bg-white/[0.04] p-8 text-lg">
             {error}
           </motion.div>
         )}
         {report && !loading && (
           <motion.div key="r" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mt-14 space-y-14">
-            <div className="grid gap-10 rounded-[2.4rem] border border-line bg-ink-50 p-8 md:grid-cols-[auto_1fr] md:items-center md:p-12">
+            <div className="grid gap-10 rounded-2xl border border-line bg-ink-50 p-8 md:grid-cols-[auto_1fr] md:items-center md:p-12">
               <ScoreRing score={report.score} label="On-page score" size={160} />
               <div>
                 <p className="eyebrow mb-3">Checked</p>
@@ -64,11 +64,11 @@ export function SeoChecker() {
             <section className="grid gap-10 md:grid-cols-2">
               <div>
                 <p className="eyebrow mb-4">Heading outline</p>
-                <ul className="max-h-[40rem] space-y-1.5 overflow-auto rounded-[1.6rem] border border-line p-6 font-mono text-sm" data-lenis-prevent>
+                <ul className="max-h-[40rem] space-y-1.5 overflow-auto rounded-xl border border-line p-6 font-mono text-sm" data-lenis-prevent>
                   {report.headings.length === 0 && <li className="text-bone/55">No headings found.</li>}
                   {report.headings.map((h, i) => (
                     <li key={i} style={{ paddingLeft: `${(h.level - 1) * 1.6}rem` }} className={h.level === 1 ? "text-bone" : "text-bone/65"}>
-                      <span className="mr-2 text-ember">H{h.level}</span>
+                      <span className="mr-2 text-grey">H{h.level}</span>
                       {h.text}
                     </li>
                   ))}
@@ -76,7 +76,7 @@ export function SeoChecker() {
               </div>
               <div>
                 <p className="eyebrow mb-4">How it looks when shared</p>
-                <div className="overflow-hidden rounded-[1.6rem] border border-line bg-ink-50">
+                <div className="overflow-hidden rounded-xl border border-line bg-ink-50">
                   {report.preview.image ? (
                     <img src={report.preview.image} alt="" className="aspect-[1.91/1] w-full object-cover" />
                   ) : (
@@ -91,7 +91,7 @@ export function SeoChecker() {
               </div>
             </section>
 
-            <div className="flex flex-col items-start justify-between gap-6 rounded-[2.4rem] bg-lime p-10 text-ink md:flex-row md:items-center">
+            <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-lime p-10 text-ink md:flex-row md:items-center">
               <div>
                 <p className="text-4xl font-medium tracking-[-0.03em]">This checks one page. Your site has more.</p>
                 <p className="mt-2 text-md text-ink/70">Our website audit crawls every page, checks speed and UX, and gives you a prioritised plan.</p>

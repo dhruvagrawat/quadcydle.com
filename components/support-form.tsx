@@ -49,10 +49,10 @@ export function SupportForm() {
           key="sent"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-[2.4rem] border border-line bg-ink-50 p-10 md:p-14"
+          className="rounded-2xl border border-line bg-ink-50 p-10 md:p-14"
         >
-          <p className="eyebrow mb-6 !text-ember">Ticket ready</p>
-          <h2 className="text-5xl font-medium tracking-[-0.04em]">Hit send in your email app.</h2>
+          <p className="eyebrow mb-6 !text-lime">Ticket ready</p>
+          <h2 className="text-5xl font-medium tracking-[-0.03em]">Hit send in your email app.</h2>
           <p className="mt-6 max-w-[56rem] text-lg leading-relaxed text-bone/60">
             Your ticket opened as a pre-filled email. If nothing opened, email{" "}
             <a href={`mailto:${site.email}`} className="link-underline text-bone">
@@ -68,7 +68,7 @@ export function SupportForm() {
         <motion.form key="form" onSubmit={submit} className="space-y-14" exit={{ opacity: 0, y: -20 }}>
           <fieldset>
             <legend className="mb-6 text-3xl font-medium tracking-[-0.02em]">
-              <span className="mr-4 font-mono text-sm text-ember">01</span>How urgent is it?
+              <span className="mr-4 font-mono text-sm text-grey">01</span>How urgent is it?
             </legend>
             <div className="flex flex-wrap gap-3">
               {urgencyLevels.map((u) => (
@@ -81,7 +81,7 @@ export function SupportForm() {
 
           <fieldset>
             <legend className="mb-6 text-3xl font-medium tracking-[-0.02em]">
-              <span className="mr-4 font-mono text-sm text-ember">02</span>What&apos;s going on?
+              <span className="mr-4 font-mono text-sm text-grey">02</span>What&apos;s going on?
             </legend>
             <div className="flex flex-wrap gap-3">
               {issueTypes.map((t) => (
@@ -94,7 +94,7 @@ export function SupportForm() {
 
           <fieldset className="space-y-10">
             <legend className="mb-6 text-3xl font-medium tracking-[-0.02em]">
-              <span className="mr-4 font-mono text-sm text-ember">03</span>Details
+              <span className="mr-4 font-mono text-sm text-grey">03</span>Details
             </legend>
             <div className="grid gap-10 md:grid-cols-2">
               <Field label="Your name *">
@@ -122,9 +122,8 @@ export function SupportForm() {
           <div className="flex justify-end">
             <button
               type="submit"
-              className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-ember px-10 py-6 text-lg font-medium text-ink"
+              className="group btn-primary h-12 px-6 text-md"
             >
-              <span className="absolute inset-0 translate-y-full rounded-full bg-bone transition-transform duration-500 ease-expo group-hover:translate-y-0" />
               <span className="relative">Open ticket</span>
               <span className="relative">→</span>
             </button>

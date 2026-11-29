@@ -83,7 +83,7 @@ export function CostCalculator() {
       <div className="space-y-14">
         <fieldset>
           <legend className="mb-6 text-3xl font-medium tracking-[-0.02em]">
-            <span className="mr-4 font-mono text-sm text-ember">01</span>What are you building?
+            <span className="mr-4 font-mono text-sm text-grey">01</span>What are you building?
           </legend>
           <div className="grid gap-3 sm:grid-cols-2">
             {TYPES.map((x) => (
@@ -96,8 +96,8 @@ export function CostCalculator() {
                 }}
                 aria-pressed={type === x.id}
                 className={classNames(
-                  "rounded-[1.6rem] border p-5 text-left transition-colors",
-                  type === x.id ? "border-ember bg-ember/10" : "border-line hover:border-bone/30"
+                  "rounded-xl border p-5 text-left transition-colors",
+                  type === x.id ? "border-white/40 bg-white/[0.06]" : "border-line hover:border-bone/30"
                 )}
               >
                 <span className="block text-lg">{x.label}</span>
@@ -110,7 +110,7 @@ export function CostCalculator() {
         {hasPages && (
           <fieldset>
             <legend className="mb-6 text-3xl font-medium tracking-[-0.02em]">
-              <span className="mr-4 font-mono text-sm text-ember">02</span>Roughly how many pages?
+              <span className="mr-4 font-mono text-sm text-grey">02</span>Roughly how many pages?
             </legend>
             <div className="flex items-center gap-6">
               <input
@@ -130,7 +130,7 @@ export function CostCalculator() {
 
         <fieldset>
           <legend className="mb-6 text-3xl font-medium tracking-[-0.02em]">
-            <span className="mr-4 font-mono text-sm text-ember">{hasPages ? "03" : "02"}</span>Anything extra?
+            <span className="mr-4 font-mono text-sm text-grey">{hasPages ? "03" : "02"}</span>Anything extra?
           </legend>
           <div className="flex flex-wrap gap-3">
             {available.map((e) => (
@@ -149,7 +149,7 @@ export function CostCalculator() {
 
         <fieldset>
           <legend className="mb-6 text-3xl font-medium tracking-[-0.02em]">
-            <span className="mr-4 font-mono text-sm text-ember">{hasPages ? "04" : "03"}</span>Hosting & care after launch?
+            <span className="mr-4 font-mono text-sm text-grey">{hasPages ? "04" : "03"}</span>Hosting & care after launch?
           </legend>
           <div className="flex flex-wrap gap-3">
             {CARE.map((c) => (
@@ -162,8 +162,8 @@ export function CostCalculator() {
       </div>
 
       <aside className="lg:sticky lg:top-32 lg:self-start">
-        <div className="overflow-hidden rounded-[2.4rem] bg-ember p-8 text-ink md:p-10">
-          <p className="eyebrow !text-ink/60">Estimated project cost</p>
+        <div className="overflow-hidden rounded-2xl border border-white/15 bg-ink-100 p-8 md:p-10">
+          <p className="eyebrow">Estimated project cost</p>
           <AnimatePresence mode="wait">
             <motion.p
               key={`${estimate.min}-${estimate.max}`}
@@ -171,20 +171,20 @@ export function CostCalculator() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.25 }}
-              className="mt-4 text-6xl font-medium tracking-[-0.05em] md:text-7xl"
+              className="mt-4 text-5xl font-semibold tracking-[-0.03em]"
             >
               {gbp(estimate.min)}–{gbp(estimate.max)}
             </motion.p>
           </AnimatePresence>
-          <p className="mt-2 text-sm text-ink/70">one-off, excluding VAT</p>
+          <p className="mt-2 text-sm text-bone/55">one-off, excluding VAT</p>
 
-          <dl className="mt-8 space-y-3 border-t border-ink/15 pt-6 text-md">
+          <dl className="mt-8 space-y-3 border-t border-line pt-6 text-md">
             <div className="flex justify-between gap-4">
-              <dt className="text-ink/70">Monthly after launch</dt>
+              <dt className="text-bone/55">Monthly after launch</dt>
               <dd>{estimate.monthly.max ? `£${estimate.monthly.min}–£${estimate.monthly.max}/mo` : "—"}</dd>
             </div>
             <div className="flex justify-between gap-4">
-              <dt className="text-ink/70">Typical timeline</dt>
+              <dt className="text-bone/55">Typical timeline</dt>
               <dd>
                 {estimate.weeks[0]}–{estimate.weeks[1]} weeks
               </dd>
@@ -194,11 +194,11 @@ export function CostCalculator() {
           <div className="mt-8 flex flex-col gap-3">
             <Link
               href={`/contact?service=${encodeURIComponent(summary)}`}
-              className="rounded-full bg-ink px-7 py-4 text-center text-md font-medium text-bone"
+              className="btn-primary"
             >
-              Get an exact quote in 48h →
+              Get an exact quote in 48h
             </Link>
-            <Link href={t.href} className="rounded-full border border-ink/25 px-7 py-4 text-center text-md">
+            <Link href={t.href} className="group btn-secondary">
               See what&apos;s included
             </Link>
           </div>

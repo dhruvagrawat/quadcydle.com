@@ -35,7 +35,7 @@ export default function ServicesPage() {
       </PageHero>
       <ServicesExplorer />
       <section className="px-6 pb-32 md:px-10">
-        <div className="mx-auto flex max-w-site flex-col items-start justify-between gap-8 rounded-[2.4rem] border border-line p-10 md:flex-row md:items-center md:p-14">
+        <div className="mx-auto flex max-w-site flex-col items-start justify-between gap-8 rounded-2xl border border-line p-10 md:flex-row md:items-center md:p-14">
           <div>
             <p className="text-4xl font-medium tracking-[-0.03em] md:text-5xl">Not sure where to start?</p>
             <p className="mt-3 max-w-[56rem] text-md text-bone/60">
@@ -45,7 +45,7 @@ export default function ServicesPage() {
           </div>
           <Link
             href="/services/website-audit"
-            className="shrink-0 rounded-full bg-bone px-8 py-5 text-md font-medium text-ink transition-colors hover:bg-ember"
+            className="group btn-primary h-12 px-6 text-md shrink-0"
           >
             Book an audit →
           </Link>

@@ -1,29 +1,15 @@
 import { Analytics } from "@vercel/analytics/react";
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Inter_Tight, JetBrains_Mono } from "next/font/google";
+import { GeistMono } from "geist/font/mono";
+import { GeistSans } from "geist/font/sans";
 import Script from "next/script";
 import { Footer } from "../../components/footer";
 import { Header } from "../../components/header";
-import { Cursor } from "../../components/motion/cursor";
-import { introScript } from "../../components/motion/intro";
-import { Preloader } from "../../components/motion/preloader";
-import { ScrollProgress } from "../../components/motion/scroll-progress";
-import { SmoothScroll } from "../../components/motion/smooth-scroll";
 import { organizationJsonLd, SITE_URL } from "../../lib/seo";
 import { site } from "../../lib/site";
 import { CookieConsent } from "../../components/cookie-consent";
 import { CONSENT_KEY } from "../../lib/consent";
 import "../../styles/globals.css";
-
-const sans = Inter_Tight({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-const serif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-serif",
-  display: "swap",
-});
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -35,26 +21,19 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0A0A0B",
+  themeColor: "#08090A",
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
+    <html lang="en-GB" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
       </head>
       <body>
-        <SmoothScroll>
-          <Preloader />
-          <ScrollProgress />
-          <Header />
-          <main className="relative z-10 bg-ink">{children}</main>
-          <Footer />
-        </SmoothScroll>
-        <Cursor />
-        <div className="grain" aria-hidden />
+        <Header />
+        <main className="relative z-10 bg-ink">{children}</main>
+        <Footer />
         <Analytics />
         {site.gaId && (
           <>

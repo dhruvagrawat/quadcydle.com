@@ -41,13 +41,13 @@ export function AiChecker() {
           </motion.p>
         )}
         {error && !loading && (
-          <motion.div key="e" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-10 rounded-[2rem] border border-ember/40 bg-ember/10 p-8 text-lg">
+          <motion.div key="e" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-10 rounded-2xl border border-white/15 bg-white/[0.04] p-8 text-lg">
             {error}
           </motion.div>
         )}
         {report && !loading && (
           <motion.div key="r" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mt-14 space-y-14">
-            <div className="grid gap-10 rounded-[2.4rem] border border-line bg-ink-50 p-8 md:grid-cols-[auto_1fr] md:items-center md:p-12">
+            <div className="grid gap-10 rounded-2xl border border-line bg-ink-50 p-8 md:grid-cols-[auto_1fr] md:items-center md:p-12">
               <ScoreRing score={report.score} label="AI readability" size={160} />
               <div>
                 <p className="eyebrow mb-3">Checked</p>
@@ -68,7 +68,7 @@ export function AiChecker() {
               </p>
               <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
                 {report.bots.map((b) => (
-                  <div key={b.name} className="rounded-[1.6rem] border border-line p-5">
+                  <div key={b.name} className="rounded-xl border border-line p-5">
                     <p className="flex items-center justify-between gap-3">
                       <span className="font-mono text-sm">{b.name}</span>
                       <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: b.allowed ? "#C9F24B" : "#FF5A1F" }} />
@@ -84,7 +84,7 @@ export function AiChecker() {
 
             <CheckList checks={report.checks} groups={GROUPS} />
 
-            <div className="flex flex-col items-start justify-between gap-6 rounded-[2.4rem] bg-periwinkle p-10 text-ink md:flex-row md:items-center">
+            <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-periwinkle p-10 text-ink md:flex-row md:items-center">
               <div>
                 <p className="text-4xl font-medium tracking-[-0.03em]">Want AI to recommend you, not just read you?</p>
                 <p className="mt-2 text-md text-ink/70">We audit your whole site, fix what&apos;s blocking AI, and track how AI assistants answer about your market.</p>
@@ -93,7 +93,7 @@ export function AiChecker() {
                 <Link href="/services/ai-readiness" className="rounded-full bg-ink px-7 py-4 text-md font-medium text-bone">
                   AI readiness audit
                 </Link>
-                <Link href="/services/ai-seo" className="rounded-full border border-ink/30 px-7 py-4 text-md">
+                <Link href="/services/ai-seo" className="group btn-secondary">
                   AI search optimisation
                 </Link>
               </div>

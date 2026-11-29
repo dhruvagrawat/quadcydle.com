@@ -58,7 +58,7 @@ export function ServiceVisual({
               transition={{ duration: 40 + i * 20, repeat: Infinity, ease: "linear" }}
             />
           ))}
-          <span className="relative flex h-24 w-24 items-center justify-center rounded-[2.4rem] text-ink shadow-2xl md:h-32 md:w-32" style={{ background: accent }}>
+          <span className="relative flex h-24 w-24 items-center justify-center rounded-2xl text-ink shadow-2xl md:h-32 md:w-32" style={{ background: accent }}>
             {service ? <ServiceIcon name={service.icon} size={48} /> : null}
           </span>
         </div>

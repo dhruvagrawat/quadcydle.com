@@ -1,12 +1,8 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { useIntroDone } from "./motion/intro";
-import { EASE, SplitReveal } from "./motion/reveal";
+import { SplitReveal } from "./motion/reveal";
 
 /**
- * The opening block for inner pages. Wrap words in *asterisks* in the title
- * to set them in the italic serif; use \n for line breaks.
+ * The opening block for inner pages. `*word*` in the title is shown in a muted
+ * tone; use \n for a line break on wide screens.
  */
 export function PageHero({
   eyebrow,
@@ -19,36 +15,20 @@ export function PageHero({
   intro?: string;
   children?: React.ReactNode;
 }) {
-  const play = useIntroDone();
   return (
-    <section className="relative overflow-hidden px-6 pb-20 pt-[calc(var(--navigation-height)+8rem)] md:px-10 md:pb-28 md:pt-[calc(var(--navigation-height)+12rem)]">
-      <div className="pointer-events-none absolute -right-[15%] -top-[30%] h-[70vh] w-[70vh] rounded-full bg-ember/15 blur-[7rem] md:blur-[14rem]" />
+    <section className="relative overflow-hidden px-6 pb-16 pt-[calc(var(--navigation-height)+6rem)] md:px-10 md:pb-20 md:pt-[calc(var(--navigation-height)+9rem)]">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 [background-image:linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_60%_60%_at_30%_0%,black,transparent)]"
+      />
       <div className="relative mx-auto max-w-site">
-        <motion.p
-          className="eyebrow mb-10 flex items-center gap-3"
-          initial={{ opacity: 0, x: -10 }}
-          animate={play ? { opacity: 1, x: 0 } : {}}
-          transition={{ duration: 0.8, ease: EASE }}
-        >
-          <span className="h-px w-10 bg-ember" /> {eyebrow}
-        </motion.p>
-        <SplitReveal
-          as="h1"
-          text={title}
-          play={play}
-          delay={0.1}
-          className="max-w-[140rem] text-display font-medium tracking-[-0.055em]"
-        />
+        <p className="eyebrow mb-4">{eyebrow}</p>
+        <SplitReveal as="h1" text={title} className="max-w-[90rem] text-display font-semibold tracking-[-0.03em]" />
         {(intro || children) && (
-          <motion.div
-            className="mt-12 grid gap-8 md:mt-16 md:grid-cols-[1fr_1fr] md:items-end"
-            initial={{ opacity: 0, y: 20 }}
-            animate={play ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 1, ease: EASE, delay: 0.5 }}
-          >
-            {intro && <p className="max-w-[56rem] text-lg leading-relaxed text-bone/65 md:text-xl">{intro}</p>}
+          <div className="mt-8 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
+            {intro && <p className="max-w-[60rem] text-lg text-bone/60 md:text-xl">{intro}</p>}
             {children && <div className="md:justify-self-end">{children}</div>}
-          </motion.div>
+          </div>
         )}
       </div>
     </section>

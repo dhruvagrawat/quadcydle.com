@@ -9,8 +9,8 @@ export default function NotFound() {
     <section className="px-6 pb-32 pt-[calc(var(--navigation-height)+10rem)] md:px-10">
       <div className="mx-auto max-w-site">
         <p className="eyebrow mb-8">Error 404</p>
-        <h1 className="text-display font-medium tracking-[-0.055em]">
-          This page has <span className="font-serif font-normal italic">moved on.</span>
+        <h1 className="text-display font-semibold tracking-[-0.03em]">
+          This page has <span className="text-grey">moved on.</span>
         </h1>
         <p className="mt-10 max-w-[56rem] text-xl leading-relaxed text-bone/65">
           The link may be old or mistyped. Here are the places most people are looking for:

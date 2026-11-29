@@ -1,6 +1,5 @@
 import { Metadata } from "next";
 import { Counter } from "../../../components/motion/counter";
-import { Parallax } from "../../../components/motion/parallax";
 import { Reveal } from "../../../components/motion/reveal";
 import { PageHero } from "../../../components/page-hero";
 import { caseStudies } from "../../../lib/site";
@@ -26,13 +25,7 @@ export default function CaseStudies() {
         <div className="mx-auto max-w-site space-y-6">
           {caseStudies.map((study, i) => (
             <Reveal key={study.client}>
-              <article className="group relative overflow-hidden rounded-[2.4rem] border border-line bg-ink-50">
-                <Parallax speed={0.15} className="pointer-events-none absolute -right-40 -top-20 h-[60rem] w-[60rem]">
-                  <div
-                    className="h-full w-full rounded-full opacity-25 blur-[6rem] transition-opacity md:blur-[12rem] duration-700 group-hover:opacity-50"
-                    style={{ background: study.color }}
-                  />
-                </Parallax>
+              <article className="group relative overflow-hidden rounded-2xl border border-line bg-ink-50">
 
                 <div className="relative grid gap-12 p-8 md:grid-cols-[1.1fr_1fr] md:gap-20 md:p-14">
                   <div>
@@ -40,9 +33,9 @@ export default function CaseStudies() {
                       <span className="font-mono text-xs text-bone/55">
                         {String(i + 1).padStart(2, "0")} / {String(caseStudies.length).padStart(2, "0")}
                       </span>
-                      <span className="rounded-full border border-line px-3 py-1 text-xs text-bone/70">{study.tag}</span>
+                      <span className="rounded-md border border-line px-2 py-0.5 text-xs text-grey">{study.tag}</span>
                     </div>
-                    <h2 className="text-7xl font-medium tracking-[-0.05em] md:text-8xl">{study.client}</h2>
+                    <h2 className="text-5xl font-semibold tracking-[-0.03em] md:text-6xl">{study.client}</h2>
                     <p className="mt-3 text-md text-bone/50">{study.industry}</p>
 
                     <div className="mt-12 grid gap-8 md:grid-cols-2">
@@ -64,7 +57,7 @@ export default function CaseStudies() {
                         <li key={r.label} className="flex items-baseline justify-between gap-6 border-b border-line py-6">
                           <Counter
                             value={r.metric}
-                            className="text-7xl font-medium tracking-[-0.05em] md:text-8xl"
+                            className="text-5xl font-semibold tracking-[-0.03em] md:text-6xl"
                           />
                           <span className="text-right text-sm text-bone/55">{r.label}</span>
                         </li>

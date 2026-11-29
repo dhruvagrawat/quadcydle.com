@@ -45,8 +45,8 @@ export function Chip({
 
 export function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <label className="group block border-b border-line pb-3 transition-colors focus-within:border-ember">
-      <span className="eyebrow mb-2 block group-focus-within:text-ember">{label}</span>
+    <label className="group block border-b border-line pb-3 transition-colors focus-within:border-white/40">
+      <span className="eyebrow mb-2 block group-focus-within:text-bone">{label}</span>
       {children}
     </label>
   );
@@ -99,10 +99,10 @@ export function ContactForm() {
           key="sent"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-[2.4rem] border border-line bg-ink-50 p-10 md:p-14"
+          className="rounded-2xl border border-line bg-ink-50 p-10 md:p-14"
         >
-          <p className="eyebrow mb-6 !text-ember">Almost there</p>
-          <h2 className="text-5xl font-medium tracking-[-0.04em] md:text-6xl">Your brief is ready to send.</h2>
+          <p className="eyebrow mb-6 !text-lime">Almost there</p>
+          <h2 className="text-5xl font-medium tracking-[-0.03em] md:text-6xl">Your brief is ready to send.</h2>
           <p className="mt-6 max-w-[56rem] text-lg leading-relaxed text-bone/60">
             Your email app should have opened with everything filled in — just hit send. If it didn&apos;t, copy the
             brief below and email it to{" "}
@@ -117,7 +117,7 @@ export function ContactForm() {
           <div className="mt-8 flex flex-wrap gap-3">
             <button
               onClick={() => navigator.clipboard?.writeText(sent)}
-              className="rounded-full bg-bone px-6 py-3 text-md font-medium text-ink transition-colors hover:bg-ember"
+              className="group btn-primary"
             >
               Copy brief
             </button>
@@ -130,7 +130,7 @@ export function ContactForm() {
         <motion.form key="form" onSubmit={submit} className="space-y-14" exit={{ opacity: 0, y: -20 }}>
           <fieldset>
             <legend className="mb-6 text-3xl font-medium tracking-[-0.02em]">
-              <span className="mr-4 font-mono text-sm text-ember">01</span>What do you need help with?
+              <span className="mr-4 font-mono text-sm text-grey">01</span>What do you need help with?
             </legend>
             <div className="flex flex-wrap gap-3">
               {pillars.map((p) => (
@@ -147,7 +147,7 @@ export function ContactForm() {
 
           <fieldset>
             <legend className="mb-6 text-3xl font-medium tracking-[-0.02em]">
-              <span className="mr-4 font-mono text-sm text-ember">02</span>Rough budget?
+              <span className="mr-4 font-mono text-sm text-grey">02</span>Rough budget?
             </legend>
             <div className="flex flex-wrap gap-3">
               {budgets.map((b) => (
@@ -160,7 +160,7 @@ export function ContactForm() {
 
           <fieldset>
             <legend className="mb-6 text-3xl font-medium tracking-[-0.02em]">
-              <span className="mr-4 font-mono text-sm text-ember">03</span>When do you want to start?
+              <span className="mr-4 font-mono text-sm text-grey">03</span>When do you want to start?
             </legend>
             <div className="flex flex-wrap gap-3">
               {timelines.map((t) => (
@@ -173,7 +173,7 @@ export function ContactForm() {
 
           <fieldset className="space-y-10">
             <legend className="mb-6 text-3xl font-medium tracking-[-0.02em]">
-              <span className="mr-4 font-mono text-sm text-ember">04</span>About you
+              <span className="mr-4 font-mono text-sm text-grey">04</span>About you
             </legend>
             <div className="grid gap-10 md:grid-cols-2">
               <Field label="Your name *">
@@ -225,9 +225,8 @@ export function ContactForm() {
             </p>
             <button
               type="submit"
-              className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-ember px-10 py-6 text-lg font-medium text-ink"
+              className="group btn-primary h-12 px-6 text-md"
             >
-              <span className="absolute inset-0 translate-y-full rounded-full bg-bone transition-transform duration-500 ease-expo group-hover:translate-y-0" />
               <span className="relative">Send brief</span>
               <span className="relative transition-transform duration-500 ease-expo group-hover:translate-x-1">→</span>
             </button>

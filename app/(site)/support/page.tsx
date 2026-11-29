@@ -23,7 +23,7 @@ export default function SupportPage() {
       <section className="px-6 pb-24 md:px-10">
         <div className="mx-auto max-w-site">
           <p className="eyebrow mb-8">Response times</p>
-          <div className="grid gap-px overflow-hidden rounded-[2.4rem] border border-line bg-line md:grid-cols-4">
+          <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-4">
             {urgencyLevels.map((u) => (
               <div key={u.value} className="bg-ink p-8 md:p-10">
                 <p className="flex items-center gap-3 text-md">

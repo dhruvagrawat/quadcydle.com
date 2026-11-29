@@ -33,19 +33,23 @@ export default function Contact() {
               <p className="eyebrow mb-3">Reply time</p>
               <p className="text-2xl">Within {site.replyTime}</p>
             </div>
-            <div>
-              <p className="eyebrow mb-3">Elsewhere</p>
-              <ul className="space-y-1 text-lg text-bone/70">
-                {site.socials.map((s) => (
-                  <li key={s.label}>
-                    <a href={s.href} className="link-underline">
-                      {s.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="rounded-[2rem] border border-line p-6 text-md leading-relaxed text-bone/60">
+            {site.socials.some((s) => s.href.startsWith("http")) && (
+              <div>
+                <p className="eyebrow mb-3">Elsewhere</p>
+                <ul className="space-y-1 text-lg text-bone/70">
+                  {site.socials
+                    .filter((s) => s.href.startsWith("http"))
+                    .map((s) => (
+                      <li key={s.label}>
+                        <a href={s.href} target="_blank" rel="noopener noreferrer" className="link-underline">
+                          {s.label}
+                        </a>
+                      </li>
+                    ))}
+                </ul>
+              </div>
+            )}
+            <div className="rounded-2xl border border-line p-6 text-md leading-relaxed text-bone/60">
               Already a client and something&apos;s broken?{" "}
               <a href="/support" className="link-underline text-bone">
                 Go to support →

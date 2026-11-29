@@ -197,19 +197,19 @@ export default function PricingPage() {
       {/* ── Sticky tab + currency bar ──────────────────────────────────────── */}
       <div className="relative z-30 px-6 md:px-10">
         <div className="mx-auto flex max-w-site flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <div className="flex overflow-x-auto rounded-full border border-line bg-ink/80 p-1.5 backdrop-blur-xl">
+          <div className="flex overflow-x-auto rounded-lg border border-line bg-ink-50 p-1">
             {TABS.map((t) => (
               <button
                 key={t.id}
                 onClick={() => setActiveTab(t.id)}
-                className={`relative shrink-0 whitespace-nowrap rounded-full px-5 py-2.5 text-sm transition-colors ${
-                  activeTab === t.id ? "text-ink" : "text-bone/60 hover:text-bone"
+                className={`relative shrink-0 whitespace-nowrap rounded-md px-3.5 py-1.5 text-sm transition-colors ${
+                  activeTab === t.id ? "text-bone" : "text-bone/60 hover:text-bone"
                 }`}
               >
                 {activeTab === t.id && (
                   <motion.span
                     layoutId="pricing-tab"
-                    className="absolute inset-0 rounded-full bg-bone"
+                    className="absolute inset-0 rounded-md bg-white/[0.08]"
                     transition={{ type: "spring", stiffness: 400, damping: 35 }}
                   />
                 )}
@@ -218,13 +218,13 @@ export default function PricingPage() {
             ))}
           </div>
 
-          <div className="flex shrink-0 items-center gap-1 self-start rounded-full border border-line bg-ink/80 p-1.5 backdrop-blur-xl md:self-auto">
+          <div className="flex shrink-0 items-center gap-1 self-start rounded-lg border border-line bg-ink-50 p-1 md:self-auto">
             {CURRENCIES.map((c) => (
               <button
                 key={c.code}
                 onClick={() => setCurrency(c.code)}
-                className={`rounded-full px-3 py-2 font-mono text-xs transition-colors ${
-                  currency === c.code ? "bg-ember text-ink" : "text-bone/50 hover:text-bone"
+                className={`rounded-md px-2.5 py-1.5 font-mono text-xs transition-colors ${
+                  currency === c.code ? "bg-white/[0.08] text-bone" : "text-bone/50 hover:text-bone"
                 }`}
               >
                 {c.code}
@@ -249,7 +249,7 @@ export default function PricingPage() {
                 <div className="mb-12 grid gap-6 md:grid-cols-2 md:items-end">
                   <div>
                     <p className="eyebrow mb-4">Managed retainers</p>
-                    <h2 className="text-6xl font-medium tracking-[-0.045em] md:text-7xl">Monthly plans</h2>
+                    <h2 className="text-5xl font-semibold tracking-[-0.03em] md:text-6xl">Monthly plans</h2>
                   </div>
                   <p className="max-w-[52rem] text-lg text-bone/55 md:justify-self-end">
                     Ongoing management for your website, SEO and marketing — tailored to your growth stage.
@@ -260,7 +260,7 @@ export default function PricingPage() {
             ) : (
               <div>
                 <div className="mb-12 grid gap-6 md:grid-cols-2 md:items-end">
-                  <h2 className="text-6xl font-medium tracking-[-0.045em] md:text-7xl">{tab.label}</h2>
+                  <h2 className="text-5xl font-semibold tracking-[-0.03em] md:text-6xl">{tab.label}</h2>
                   <p className="text-md text-bone/50 md:justify-self-end">
                     Prices in {CURRENCIES.find((c) => c.code === currency)?.label}
                     {currency !== "GBP" && " — approximate conversion from GBP"}.
@@ -285,7 +285,7 @@ export default function PricingPage() {
                           <td className="py-6">
                             <Link
                               href={row.href}
-                              className="inline-flex items-center gap-3 text-2xl font-medium tracking-[-0.02em] transition-colors group-hover:text-ember"
+                              className="inline-flex items-center gap-3 text-2xl font-medium tracking-[-0.02em] transition-colors group-hover:text-white"
                             >
                               {row.name}
                               <ArrowUpRight
@@ -335,21 +335,21 @@ function PlansCards({ currency, plans }: { currency: CurrencyCode; plans: Return
 
   return (
     <>
-      <div className="mb-10 flex w-fit items-center gap-1 rounded-full border border-line p-1.5">
+      <div className="mb-10 flex w-fit items-center gap-1 rounded-lg border border-line bg-ink-50 p-1">
         {(["monthly", "annual"] as const).map((p) => (
           <button
             key={p}
             onClick={() => setPeriod(p)}
-            className={`relative rounded-full px-6 py-2.5 text-sm transition-colors ${
-              period === p ? "text-ink" : "text-bone/60 hover:text-bone"
+            className={`relative rounded-md px-4 py-1.5 text-sm transition-colors ${
+              period === p ? "text-bone" : "text-bone/60 hover:text-bone"
             }`}
           >
             {period === p && (
-              <motion.span layoutId="period" className="absolute inset-0 rounded-full bg-bone" />
+              <motion.span layoutId="period" className="absolute inset-0 rounded-md bg-white/[0.08]" />
             )}
             <span className="relative">
               {p === "monthly" ? "Monthly" : "Annual"}
-              {p === "annual" && <span className="ml-2 font-mono text-xs text-ember">−20%</span>}
+              {p === "annual" && <span className="ml-2 font-mono text-xs text-lime">−20%</span>}
             </span>
           </button>
         ))}
@@ -362,22 +362,22 @@ function PlansCards({ currency, plans }: { currency: CurrencyCode; plans: Return
           return (
             <Reveal key={plan.name} delay={i * 0.08} className="h-full">
               <div
-                className={`relative flex h-full flex-col rounded-[2rem] border p-8 md:p-10 ${
-                  hi ? "border-transparent bg-ember text-ink" : "border-line bg-ink-50"
+                className={`relative flex h-full flex-col rounded-2xl border p-8 md:p-10 ${
+                  hi ? "border-white/20 bg-ink-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]" : "border-line bg-ink-50"
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <p className={`eyebrow ${hi ? "!text-ink/60" : ""}`}>{plan.tagline}</p>
+                  <p className={"eyebrow"}>{plan.tagline}</p>
                   {hi && (
-                    <span className="rounded-full bg-ink px-3 py-1 font-mono text-xs uppercase tracking-widest text-bone">
+                    <span className="rounded-md bg-bone px-2 py-0.5 text-xs font-medium text-ink">
                       Most popular
                     </span>
                   )}
                 </div>
-                <h3 className="mt-4 text-4xl font-medium tracking-[-0.03em]">{plan.name}</h3>
-                <p className={`mt-3 text-sm leading-relaxed ${hi ? "text-ink/70" : "text-bone/50"}`}>{plan.description}</p>
+                <h3 className="mt-3 text-3xl font-semibold tracking-[-0.02em]">{plan.name}</h3>
+                <p className={`mt-3 text-sm leading-relaxed ${"text-bone/55"}`}>{plan.description}</p>
 
-                <div className={`my-8 border-y py-8 ${hi ? "border-ink/15" : "border-line"}`}>
+                <div className={`my-8 border-y py-8 ${"border-line"}`}>
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={`${period}-${currency}`}
@@ -388,21 +388,21 @@ function PlansCards({ currency, plans }: { currency: CurrencyCode; plans: Return
                     >
                       {price !== null ? (
                         <div className="flex flex-wrap items-end gap-2">
-                          <span className="text-7xl font-medium tracking-[-0.05em]">{formatPrice(price, currency)}</span>
-                          <span className={`mb-2 text-md ${hi ? "text-ink/60" : "text-bone/55"}`}>/mo</span>
+                          <span className="text-6xl font-semibold tracking-[-0.03em]">{formatPrice(price, currency)}</span>
+                          <span className={`mb-2 text-md ${"text-bone/55"}`}>/mo</span>
                           {period === "annual" && plan.monthly && (
-                            <span className={`mb-2 text-sm line-through ${hi ? "text-ink/40" : "text-bone/30"}`}>
+                            <span className={`mb-2 text-sm line-through ${"text-bone/30"}`}>
                               {formatPrice(plan.monthly, currency)}
                             </span>
                           )}
                         </div>
                       ) : (
-                        <span className="text-7xl font-medium tracking-[-0.05em]">Custom</span>
+                        <span className="text-6xl font-semibold tracking-[-0.03em]">Custom</span>
                       )}
                     </motion.div>
                   </AnimatePresence>
                   {period === "annual" && price !== null && plan.monthly !== null && (
-                    <p className={`mt-2 text-xs ${hi ? "text-ink/60" : "text-bone/55"}`}>
+                    <p className={`mt-2 text-xs ${"text-bone/55"}`}>
                       Billed annually — save {formatPrice((plan.monthly - plan.annual!) * 12, currency)}/yr
                     </p>
                   )}
@@ -415,20 +415,18 @@ function PlansCards({ currency, plans }: { currency: CurrencyCode; plans: Return
                         size={16}
                         className="mt-0.5 shrink-0"
                         strokeWidth={1.5}
-                        style={{ color: hi ? "#0A0A0B" : "#FF5A1F" }}
+                        style={{ color: hi ? "#B5D96A" : "#8A8F98" }}
                       />
-                      <span className={hi ? "text-ink/80" : "text-bone/70"}>{f}</span>
+                      <span className={"text-bone/75"}>{f}</span>
                     </li>
                   ))}
                 </ul>
 
                 <Link
                   href="/contact"
-                  className={`inline-flex items-center justify-center gap-2 rounded-full py-4 text-md font-medium transition-colors ${
-                    hi ? "bg-ink text-bone hover:bg-ink-200" : "border border-line text-bone hover:border-bone/40"
-                  }`}
+                  className={hi ? "btn-primary" : "btn-secondary"}
                 >
-                  {plan.cta} <ArrowUpRight size={16} />
+                  {plan.cta}
                 </Link>
               </div>
             </Reveal>

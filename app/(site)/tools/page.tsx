@@ -26,8 +26,7 @@ export default function ToolsPage() {
             <Reveal key={t.slug} delay={i * 0.06} className="h-full">
               <Link
                 href={`/tools/${t.slug}`}
-                data-cursor="Open"
-                className="group relative flex h-full min-h-[32rem] flex-col justify-between overflow-hidden rounded-[2.4rem] border border-line bg-ink-50 p-8 transition-colors hover:border-bone/30 md:p-12"
+                className="group relative flex h-full min-h-[32rem] flex-col justify-between overflow-hidden rounded-2xl border border-line bg-ink-50 p-8 transition-colors hover:border-bone/30 md:p-12"
               >
                 <div
                   aria-hidden
@@ -35,13 +34,13 @@ export default function ToolsPage() {
                   style={{ background: t.color }}
                 />
                 <div className="relative flex items-start justify-between">
-                  <span className="flex h-16 w-16 items-center justify-center rounded-[1.6rem] text-ink" style={{ background: t.color }}>
+                  <span className="flex h-16 w-16 items-center justify-center rounded-xl text-ink" style={{ background: t.color }}>
                     <ToolIcon name={t.icon} size={28} />
                   </span>
                   <span className="font-mono text-xs text-bone/55">0{i + 1}</span>
                 </div>
                 <div className="relative">
-                  <h2 className="text-5xl font-medium tracking-[-0.04em] md:text-6xl">{t.title}</h2>
+                  <h2 className="text-5xl font-medium tracking-[-0.03em] md:text-6xl">{t.title}</h2>
                   <p className="mt-4 max-w-[52rem] text-lg leading-relaxed text-bone/65">{t.short}</p>
                   <span className="mt-8 inline-flex items-center gap-3 text-md" style={{ color: t.color }}>
                     <span className="link-underline">Use it free</span>

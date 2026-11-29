@@ -23,7 +23,7 @@ export function UrlForm({
         e.preventDefault();
         if (value.trim()) onSubmit(value.trim());
       }}
-      className="rounded-[2.4rem] border border-line bg-ink-50 p-3 md:p-4"
+      className="rounded-2xl border border-line bg-ink-50 p-3 md:p-4"
     >
       <div className="flex flex-col gap-3 md:flex-row md:items-center">
         <label className="flex flex-1 items-center gap-3 px-4">
@@ -45,9 +45,8 @@ export function UrlForm({
         <button
           type="submit"
           disabled={loading}
-          className="group relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full bg-ember px-8 py-5 text-md font-medium text-ink disabled:opacity-60"
+          className="group btn-primary h-12 px-6 text-md justify-center disabled:opacity-60"
         >
-          <span className="absolute inset-0 translate-y-full rounded-full bg-bone transition-transform duration-500 ease-expo group-hover:translate-y-0" />
           <span className="relative">{loading ? "Analysing…" : cta}</span>
           {!loading && <span className="relative">→</span>}
         </button>

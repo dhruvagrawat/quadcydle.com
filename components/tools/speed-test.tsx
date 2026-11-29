@@ -172,7 +172,7 @@ export function SpeedTest() {
           <motion.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="py-20 text-center">
             <div className="mx-auto mb-8 h-1 w-64 overflow-hidden rounded-full bg-line">
               <motion.div
-                className="h-full w-1/3 rounded-full bg-ember"
+                className="h-full w-1/3 rounded-full bg-bone"
                 animate={{ x: ["-100%", "300%"] }}
                 transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
               />
@@ -183,10 +183,10 @@ export function SpeedTest() {
         )}
 
         {error && !loading && (
-          <motion.div key="error" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-10 rounded-[2rem] border border-ember/40 bg-ember/10 p-8">
+          <motion.div key="error" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-10 rounded-2xl border border-white/15 bg-white/[0.04] p-8">
             <p className="text-lg">{error.message}</p>
             {error.url && (
-              <a href={psiLink(error.url)} target="_blank" rel="noopener noreferrer" className="link-underline mt-4 inline-block text-ember">
+              <a href={psiLink(error.url)} target="_blank" rel="noopener noreferrer" className="link-underline mt-4 inline-block text-bone">
                 Open in PageSpeed Insights ↗
               </a>
             )}
@@ -205,7 +205,7 @@ export function SpeedTest() {
               </a>
             </div>
 
-            <div className="grid grid-cols-2 gap-8 rounded-[2.4rem] border border-line bg-ink-50 p-8 md:grid-cols-4 md:p-12">
+            <div className="grid grid-cols-2 gap-8 rounded-2xl border border-line bg-ink-50 p-8 md:grid-cols-4 md:p-12">
               {result.scores.map((s) => (
                 <ScoreRing key={s.key} score={s.score} label={s.label} />
               ))}
@@ -219,9 +219,9 @@ export function SpeedTest() {
                 </p>
                 <div className="mt-8 grid gap-4 md:grid-cols-3">
                   {result.field.map((m) => (
-                    <div key={m.label} className="rounded-[2rem] border border-line p-6">
+                    <div key={m.label} className="rounded-2xl border border-line p-6">
                       <p className="eyebrow">{m.label}</p>
-                      <p className="mt-4 text-6xl font-medium tracking-[-0.04em]" style={{ color: ratingColor[m.rating] }}>
+                      <p className="mt-4 text-5xl font-semibold tracking-[-0.03em]" style={{ color: ratingColor[m.rating] }}>
                         {m.value}
                       </p>
                       <p className="mt-2 text-sm text-bone/60">{ratingLabel[m.rating] ?? m.rating}</p>
@@ -254,7 +254,7 @@ export function SpeedTest() {
                     src={result.screenshot}
                     alt={`Screenshot of ${result.url} as loaded by Google PageSpeed`}
                     className={classNames(
-                      "rounded-[1.6rem] border border-line",
+                      "rounded-xl border border-line",
                       result.strategy === "mobile" ? "mx-auto max-h-[56rem]" : "w-full"
                     )}
                   />
@@ -268,10 +268,10 @@ export function SpeedTest() {
                 <p className="mt-2 text-md text-bone/60">Fixes Google estimates would make the biggest difference to load time.</p>
                 <ol className="mt-8 space-y-3">
                   {result.opportunities.map((o, i) => (
-                    <li key={o.title} className="rounded-[1.6rem] border border-line p-6">
+                    <li key={o.title} className="rounded-xl border border-line p-6">
                       <div className="flex items-baseline justify-between gap-6">
                         <span className="flex items-baseline gap-4 text-lg">
-                          <span className="font-mono text-sm text-ember">0{i + 1}</span>
+                          <span className="font-mono text-sm text-grey">0{i + 1}</span>
                           {o.title}
                         </span>
                         {o.savings && <span className="shrink-0 font-mono text-sm text-bone/60">{o.savings}</span>}
@@ -283,16 +283,16 @@ export function SpeedTest() {
               </section>
             )}
 
-            <div className="flex flex-col items-start justify-between gap-6 rounded-[2.4rem] bg-ember p-10 text-ink md:flex-row md:items-center">
+            <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-line bg-ink-100 p-8 md:flex-row md:items-center">
               <div>
-                <p className="text-4xl font-medium tracking-[-0.03em]">Want these fixed for you?</p>
-                <p className="mt-2 text-md text-ink/70">A full website audit turns this into a prioritised fix list — or we can just fix it.</p>
+                <p className="text-2xl font-semibold tracking-[-0.02em]">Want these fixed for you?</p>
+                <p className="mt-2 text-md text-bone/60">A full website audit turns this into a prioritised fix list — or we can just fix it.</p>
               </div>
               <div className="flex flex-wrap gap-3">
-                <Link href="/services/website-audit" className="rounded-full bg-ink px-7 py-4 text-md font-medium text-bone">
+                <Link href="/services/website-audit" className="btn-primary">
                   Book an audit
                 </Link>
-                <Link href={`/contact?service=${encodeURIComponent(`speed fixes for ${result.url}`)}`} className="rounded-full border border-ink/30 px-7 py-4 text-md">
+                <Link href={`/contact?service=${encodeURIComponent(`speed fixes for ${result.url}`)}`} className="group btn-secondary">
                   Ask us to fix it
                 </Link>
               </div>

@@ -5,15 +5,15 @@ import { motion, type Variants } from "framer-motion";
 export const EASE = [0.16, 1, 0.3, 1] as const;
 
 const up: Variants = {
-  hidden: { opacity: 0, y: 40 },
+  hidden: { opacity: 0, y: 12 },
   visible: (delay: number = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 1, ease: EASE, delay },
+    transition: { duration: 0.6, ease: EASE, delay: Math.min(delay, 0.3) },
   }),
 };
 
-/** Fades and lifts its children into place the first time they scroll into view. */
+/** A short, subtle fade-up the first time the block scrolls into view. */
 export function Reveal({
   children,
   delay = 0,
@@ -33,7 +33,7 @@ export function Reveal({
       custom={delay}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: "-10% 0px" }}
+      viewport={{ once: true, margin: "0px 0px -5% 0px" }}
     >
       {children}
     </Tag>
@@ -41,59 +41,48 @@ export function Reveal({
 }
 
 /**
- * Splits text into words and slides each one up from behind a mask.
- * Wrap words in *asterisks* to render them in the italic serif.
+ * A heading with a single quiet fade. `*word*` marks are stripped and the word
+ * is shown in a muted tone instead; `\n` becomes a line break on wide screens.
  */
 export function SplitReveal({
   text,
   className,
   delay = 0,
-  stagger = 0.06,
-  play,
   as = "h2",
 }: {
   text: string;
   className?: string;
   delay?: number;
   stagger?: number;
-  /** Control playback manually (e.g. after the preloader). Omit to play on scroll into view. */
   play?: boolean;
   as?: "h1" | "h2" | "h3" | "p" | "span";
 }) {
   const Tag = motion[as];
   const lines = text.split("\n");
-  let i = 0;
-
-  const trigger =
-    play !== undefined
-    ? { initial: "hidden", animate: play ? "visible" : "hidden" }
-    : { initial: "hidden", whileInView: "visible", viewport: { once: true, margin: "-10% 0px" } };
-
   return (
-    <Tag className={className} {...trigger} aria-label={text.replace(/\*/g, "")}>
+    <Tag
+      className={className}
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, ease: EASE, delay: Math.min(delay, 0.2) }}
+    >
       {lines.map((line, li) => (
-        <span key={li} className="block" aria-hidden>
-          {line.split(" ").map((word, wi) => {
-            const italic = word.startsWith("*") && word.endsWith("*");
-            const clean = word.replace(/\*/g, "");
-            const d = delay + i++ * stagger;
-            return (
-              <span key={wi} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
-                <motion.span
-                  className={italic ? "inline-block font-serif font-normal italic" : "inline-block"}
-                  variants={{
-                    hidden: { y: "110%", rotate: 4 },
-                    visible: { y: "0%", rotate: 0, transition: { duration: 1.1, ease: EASE, delay: d } },
-                  }}
-                >
-                  {clean}
-                  {wi < line.split(" ").length - 1 ? " " : ""}
-                </motion.span>
+        <span key={li}>
+          {line.split(/(\*[^*]+\*)/g).map((part, pi) =>
+            part.startsWith("*") && part.endsWith("*") ? (
+              <span key={pi} className="text-grey">
+                {part.slice(1, -1)}
               </span>
-            );
-          })}
-          {/* Real space between lines so the text reads correctly to search engines and copy/paste. */}
-          {li < lines.length - 1 ? " " : null}
+            ) : (
+              part
+            )
+          )}
+          {li < lines.length - 1 ? (
+            <>
+              {" "}
+              <br className="hidden md:block" />
+            </>
+          ) : null}
         </span>
       ))}
     </Tag>

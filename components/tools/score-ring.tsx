@@ -28,7 +28,7 @@ export function ScoreRing({ score, label, size = 132 }: { score: number; label: 
             transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
           />
         </svg>
-        <span className="absolute inset-0 flex items-center justify-center text-5xl font-medium tracking-[-0.04em]" style={{ color }}>
+        <span className="absolute inset-0 flex items-center justify-center text-5xl font-medium tracking-[-0.03em]" style={{ color }}>
           {score}
         </span>
       </div>

@@ -1,4 +1,5 @@
 import { Check, X } from "lucide-react";
+import { HubDiagram, TangledDiagram } from "../art/brand-art";
 import { Reveal } from "../motion/reveal";
 
 const without = [
@@ -27,6 +28,9 @@ export function Compare() {
 
         <div className="mt-14 grid gap-4 md:grid-cols-2">
           <Reveal className="card p-7 md:p-8">
+            <div className="-mx-2 -mt-2 mb-6 rounded-xl border border-line bg-ink p-4">
+              <TangledDiagram className="h-auto w-full" />
+            </div>
             <p className="text-sm font-medium text-grey">The usual way</p>
             <ul className="mt-6 space-y-4">
               {without.map((t) => (
@@ -41,6 +45,9 @@ export function Compare() {
 
           <Reveal delay={0.05} className="card relative overflow-hidden border-white/15 bg-ink-100 p-7 md:p-8">
             <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+            <div className="-mx-2 -mt-2 mb-6 rounded-xl border border-line bg-ink p-4">
+              <HubDiagram className="h-auto w-full" />
+            </div>
             <p className="text-sm font-medium text-bone">With Quadcydle</p>
             <ul className="mt-6 space-y-4">
               {withUs.map((t) => (

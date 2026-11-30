@@ -1,4 +1,7 @@
+import { Search, PenTool, Rocket, RefreshCw } from "lucide-react";
 import { process } from "../../lib/site";
+
+const ICONS = [Search, PenTool, Rocket, RefreshCw];
 import { Reveal } from "../motion/reveal";
 
 /** How an engagement runs: four numbered steps in a row. */
@@ -19,9 +22,20 @@ export function Cycle() {
         <ol className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {process.map((step, i) => (
             <Reveal as="li" key={step.title} delay={i * 0.05} className="bg-ink p-7">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-line font-mono text-xs text-grey">
-                {i + 1}
-              </span>
+              <div className="flex items-center gap-3">
+                {(() => {
+                  const Icon = ICONS[i % ICONS.length];
+                  return (
+                    <span className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-gradient-to-b from-ink-200 to-ink-50 text-bone shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
+                      <Icon size={18} strokeWidth={1.6} />
+                    </span>
+                  );
+                })()}
+                <span className="font-mono text-xs text-grey">Step {i + 1}</span>
+                {i < process.length - 1 && (
+                  <span aria-hidden className="ml-auto hidden h-px flex-1 bg-gradient-to-r from-white/20 to-transparent lg:block" />
+                )}
+              </div>
               <h3 className="mt-6 text-xl font-semibold tracking-[-0.01em]">{step.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-bone/60">{step.body}</p>
             </Reveal>

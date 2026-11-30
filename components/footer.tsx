@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { nav, pillars, site } from "../lib/site";
+import { LogoLattice } from "./art/brand-art";
 import { Logo } from "./brand/logo";
 import { SocialIcon } from "./brand/social-icon";
 
@@ -13,11 +14,17 @@ export const Footer = () => {
       <div className="px-6 py-24 md:px-10 md:py-32">
         <div className="relative mx-auto max-w-site overflow-hidden rounded-2xl border border-line bg-ink-50 px-6 py-16 text-center md:py-20">
           <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-          <h2 className="text-display-sm font-semibold tracking-[-0.035em]">Got a project in mind?</h2>
-          <p className="mx-auto mt-4 max-w-[52rem] text-lg text-bone/60">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 [background:radial-gradient(ellipse_60%_80%_at_50%_100%,rgba(139,156,247,0.12),transparent_70%)]"
+          />
+          <LogoLattice className="pointer-events-none absolute -left-16 -top-10 w-[34rem] opacity-40 [mask-image:radial-gradient(circle_at_30%_30%,black,transparent_70%)]" />
+          <LogoLattice className="pointer-events-none absolute -bottom-16 -right-16 w-[34rem] opacity-40 [mask-image:radial-gradient(circle_at_70%_70%,black,transparent_70%)]" />
+          <h2 className="relative text-display-sm font-semibold tracking-[-0.035em]">Got a project in mind?</h2>
+          <p className="relative mx-auto mt-4 max-w-[52rem] text-lg text-bone/60">
             Tell us what you need. You&apos;ll get a written quote within {site.quoteTime} — no calls required.
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <div className="relative mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link href="/contact" className="btn-primary">
               Start a project
             </Link>

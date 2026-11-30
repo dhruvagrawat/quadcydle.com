@@ -73,7 +73,7 @@ export const pillars: Pillar[] = [
     headline: "Websites, stores & apps that feel expensive.",
     summary:
       "Design and engineering on the platform that fits you — from a WordPress brochure site to a custom Next.js product or a native mobile app.",
-    color: "#FF5A1F",
+    color: "#F26B3A",
     services: [
       { title: "Custom Web Development", href: "/services/custom-web", desc: "React, Next.js & full-stack builds", icon: "code" },
       { title: "WordPress", href: "/services/wordpress", desc: "Themes, plugins & rebuilds", icon: "blocks" },
@@ -92,7 +92,7 @@ export const pillars: Pillar[] = [
     headline: "Infrastructure you never have to think about.",
     summary:
       "Fast, monitored, backed-up hosting for everything we build — and everything you already have.",
-    color: "#7C9CFF",
+    color: "#8B9CF7",
     services: [
       { title: "Managed Hosting", href: "/services/web-hosting", desc: "Fast, secure & monitored", icon: "server" },
       { title: "WordPress Hosting", href: "/services/wordpress-hosting", desc: "Tuned WP infrastructure", icon: "server-cog" },
@@ -108,7 +108,7 @@ export const pillars: Pillar[] = [
     headline: "The boring bits, handled beautifully.",
     summary:
       "Workspace setup, care plans and audits so your team spends its time on the business, not the tooling.",
-    color: "#C9F24B",
+    color: "#B5D96A",
     services: [
       { title: "Website Care Plans", href: "/services/website-support", desc: "Updates, fixes & backups", icon: "life-buoy" },
       { title: "App Support", href: "/services/app-support", desc: "Maintenance & releases", icon: "wrench" },
@@ -125,7 +125,7 @@ export const pillars: Pillar[] = [
     headline: "More customers, on every channel they use.",
     summary:
       "SEO, AI search visibility, marketplace listings and launch packages that put you where your buyers already look — Google, ChatGPT, Amazon and the apps in between.",
-    color: "#F4C8FF",
+    color: "#D5B3F0",
     services: [
       { title: "SEO", href: "/services/seo", desc: "Technical, on-page & content SEO", icon: "trending-up" },
       { title: "AI Search Optimisation", href: "/services/ai-seo", desc: "Get cited by ChatGPT & AI Overviews", icon: "sparkles" },
@@ -167,10 +167,10 @@ export const manifesto =
 
 /** Support urgency levels and response times (support page + ticket form). */
 export const urgencyLevels = [
-  { value: "Critical", time: "Within 1 hour", desc: "Site down, security breach, data loss", color: "#FF5A1F" },
-  { value: "High", time: "Within 4 hours", desc: "Major feature broken, real business impact", color: "#FF8A5C" },
-  { value: "Medium", time: "Within 24 hours", desc: "Something's degraded but there's a workaround", color: "#7C9CFF" },
-  { value: "Low", time: "Within 48 hours", desc: "Minor issue, question or content update", color: "#C9F24B" },
+  { value: "Critical", time: "Within 1 hour", desc: "Site down, security breach, data loss", color: "#F26B3A" },
+  { value: "High", time: "Within 4 hours", desc: "Major feature broken, real business impact", color: "#F58E66" },
+  { value: "Medium", time: "Within 24 hours", desc: "Something's degraded but there's a workaround", color: "#8B9CF7" },
+  { value: "Low", time: "Within 48 hours", desc: "Minor issue, question or content update", color: "#B5D96A" },
 ];
 
 export type CaseStudy = {
@@ -187,7 +187,7 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     client: "GreenLeaf Organics",
-    color: "#C9F24B",
+    color: "#B5D96A",
     industry: "E-commerce / Food & Beverage",
     tag: "Shopify build + SEO",
     challenge:
@@ -202,7 +202,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     client: "NovaCare Clinic",
-    color: "#7C9CFF",
+    color: "#8B9CF7",
     industry: "Healthcare",
     tag: "Web design + local SEO",
     challenge:
@@ -217,7 +217,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     client: "TechStart Hub",
-    color: "#FF5A1F",
+    color: "#F26B3A",
     industry: "Coworking / Startups",
     tag: "Full launch in 8 weeks",
     challenge:
@@ -232,7 +232,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     client: "Zenith Fitness",
-    color: "#F4C8FF",
+    color: "#D5B3F0",
     industry: "Health & Wellness",
     tag: "Mobile app + retention",
     challenge:
@@ -247,7 +247,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     client: "Forma Studio",
-    color: "#FF8A5C",
+    color: "#F58E66",
     industry: "Interior Design / B2B",
     tag: "Social + paid ads",
     challenge:
@@ -262,7 +262,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     client: "Atlas Legal",
-    color: "#7C9CFF",
+    color: "#8B9CF7",
     industry: "Professional Services / Legal",
     tag: "Web redesign + SEO",
     challenge:

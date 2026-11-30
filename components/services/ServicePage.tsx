@@ -6,12 +6,10 @@ import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion"
 import { useRef, useState } from "react";
 import { SITE_URL } from "../../lib/seo";
 import { pillars } from "../../lib/site";
-import { RollText } from "../header";
 import { Counter } from "../motion/counter";
 import { useIntroDone } from "../motion/intro";
-import { Magnetic } from "../motion/magnetic";
 import { EASE, Reveal, SplitReveal } from "../motion/reveal";
-import { ServiceVisual } from "./service-visual";
+import { PillarScene } from "../art/scenes";
 import { ServiceIcon } from "../brand/service-icon";
 import {
   Globe, ShoppingBag, Layout, Code2, Server, Database,
@@ -263,10 +261,6 @@ export function ServicePage({
   const related = pillar?.services.filter((s) => s.href !== pathname) ?? [];
   const service = pillar?.services.find((s) => s.href === pathname);
 
-  const imageRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: imageRef, offset: ["start end", "end start"] });
-  const imageY = useTransform(scrollYProgress, [0, 1], ["-4%", "4%"]);
-  const clip = useTransform(scrollYProgress, [0, 0.35], ["inset(8% 6% 8% 6% round 32px)", "inset(0% 0% 0% 0% round 24px)"]);
 
   // Structured data describing exactly what's visible on this page.
   const jsonLd = {
@@ -358,6 +352,48 @@ export function ServicePage({
           </motion.div>
         </div>
       </section>
+
+      {/* ─── OVERVIEW VISUAL ──────────────────────────────────────────── */}
+      {pillar && (
+        <section className="px-6 md:px-10">
+          <Reveal className="mx-auto grid max-w-site overflow-hidden rounded-2xl border border-line bg-ink-50 md:grid-cols-[1fr_1.35fr]">
+            <div className="flex flex-col justify-between gap-8 p-7 md:p-10">
+              <div className="flex items-center gap-4">
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/15 bg-gradient-to-b from-ink-200 to-ink-50 text-bone shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
+                  {service ? <ServiceIcon name={service.icon} size={20} /> : null}
+                </span>
+                <div>
+                  <p className="text-md font-medium">{tag}</p>
+                  <p className="flex items-center gap-2 text-sm text-grey">
+                    <span className="h-1.5 w-1.5 rounded-sm" style={{ background: pillar.color }} aria-hidden />
+                    Part of {pillar.title}
+                  </p>
+                </div>
+              </div>
+              <ul className="space-y-3">
+                {features.slice(0, 5).map((f) => (
+                  <li key={f.title} className="flex items-start gap-3 text-sm text-bone/80">
+                    <CheckCircle2 size={16} strokeWidth={1.6} className="mt-0.5 shrink-0 text-grey" />
+                    {f.title}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="relative border-t border-line md:border-l md:border-t-0">
+              <div
+                aria-hidden
+                className="absolute inset-0 [background-image:radial-gradient(rgba(255,255,255,0.07)_1px,transparent_1px)] [background-size:16px_16px]"
+              />
+              <div
+                aria-hidden
+                className="absolute inset-0"
+                style={{ background: `radial-gradient(ellipse 60% 60% at 50% 40%, ${pillar.color}1f, transparent 70%)` }}
+              />
+              <PillarScene id={pillar.id} accent={pillar.color} className="relative block h-full w-full p-4" />
+            </div>
+          </Reveal>
+        </section>
+      )}
 
       {/* ─── STATS ────────────────────────────────────────────────────── */}
       {stats && stats.length > 0 && (

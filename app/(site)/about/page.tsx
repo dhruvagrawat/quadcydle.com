@@ -3,7 +3,7 @@ import { Compare } from "../../../components/home/compare";
 import { Cycle } from "../../../components/home/cycle";
 import { Reveal, SplitReveal } from "../../../components/motion/reveal";
 import { ScrollText } from "../../../components/motion/scroll-text";
-import { PillarArt } from "../../../components/brand/pillar-art";
+import { PillarScene } from "../../../components/art/scenes";
 import { PageHero } from "../../../components/page-hero";
 import { pillars } from "../../../lib/site";
 import { pageMeta } from "../../../lib/seo";
@@ -66,7 +66,7 @@ export default function About() {
                 <span className="font-mono text-sm" style={{ color: p.color }}>
                   {p.index}
                 </span>
-                <PillarArt id={p.id} color={p.color} className="mx-auto my-6 w-full max-w-[26rem]" />
+                <div className="my-6 overflow-hidden rounded-xl border border-line bg-ink-50"><PillarScene id={p.id} accent={p.color} className="block h-auto w-full" /></div>
                 <div>
                   <h3 className="text-5xl font-semibold tracking-[-0.03em]">{p.title}</h3>
                   <p className="mt-4 text-md leading-relaxed text-bone/55">{p.summary}</p>

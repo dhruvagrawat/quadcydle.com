@@ -1,3 +1,4 @@
+import { LogoLattice } from "./art/brand-art";
 import { SplitReveal } from "./motion/reveal";
 
 /**
@@ -21,6 +22,11 @@ export function PageHero({
         aria-hidden
         className="pointer-events-none absolute inset-0 [background-image:linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_60%_60%_at_30%_0%,black,transparent)]"
       />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute right-0 top-0 h-[50rem] w-[70rem] [background:radial-gradient(ellipse_50%_50%_at_70%_30%,rgba(139,156,247,0.10),transparent_70%)]"
+      />
+      <LogoLattice className="pointer-events-none absolute right-[max(2.4rem,calc((100vw-120rem)/2))] top-[calc(var(--navigation-height)+4rem)] hidden w-[30rem] opacity-70 [mask-image:linear-gradient(180deg,black_40%,transparent)] lg:block xl:w-[36rem]" />
       <div className="relative mx-auto max-w-site">
         <p className="eyebrow mb-4">{eyebrow}</p>
         <SplitReveal as="h1" text={title} className="max-w-[90rem] text-display font-semibold tracking-[-0.03em]" />

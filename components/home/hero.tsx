@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { pillars, site } from "../../lib/site";
+import { HeroWidgets, LogoTile } from "../art/brand-art";
 import { ServiceIcon } from "../brand/service-icon";
 import { EASE } from "../motion/reveal";
 
@@ -68,6 +69,9 @@ function PillarBoard() {
             </div>
           ))}
         </div>
+        <div className="border-t border-line">
+          <HeroWidgets />
+        </div>
       </div>
     </div>
   );
@@ -76,6 +80,15 @@ function PillarBoard() {
 export function Hero() {
   return (
     <section className="relative overflow-hidden px-6 pb-20 pt-[calc(var(--navigation-height)+6rem)] md:px-10 md:pb-28 md:pt-[calc(var(--navigation-height)+10rem)]">
+      {/* light from above */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-0 h-[60rem] w-[120rem] -translate-x-1/2 [background:radial-gradient(ellipse_50%_50%_at_50%_0%,rgba(139,156,247,0.16),transparent_70%)]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-0 h-px w-[60rem] max-w-full -translate-x-1/2 bg-gradient-to-r from-transparent via-white/40 to-transparent"
+      />
       {/* faint grid, fading out */}
       <div
         aria-hidden
@@ -83,6 +96,9 @@ export function Hero() {
       />
 
       <div className="relative mx-auto max-w-[88rem] text-center">
+        <motion.div {...fade(0)} className="mb-8">
+          <LogoTile />
+        </motion.div>
         {site.availability && (
           <motion.div {...fade(0)}>
             <Link

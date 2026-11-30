@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { pillars } from "../../lib/site";
+import { PillarScene } from "../art/scenes";
 import { ServiceIcon } from "../brand/service-icon";
 import { Reveal } from "../motion/reveal";
 
@@ -23,6 +24,18 @@ export function Pillars() {
           {pillars.map((p, i) => (
             <Reveal key={p.id} delay={i * 0.05} className="flex flex-col bg-ink p-7 md:p-10">
               <article id={p.id} className="flex h-full flex-col">
+                <div className="relative -mx-2 -mt-2 mb-8 overflow-hidden rounded-xl border border-line bg-ink-50 md:-mx-4 md:-mt-4">
+                  <div
+                    aria-hidden
+                    className="absolute inset-0 [background-image:radial-gradient(rgba(255,255,255,0.07)_1px,transparent_1px)] [background-size:16px_16px]"
+                  />
+                  <div
+                    aria-hidden
+                    className="absolute inset-x-0 top-0 h-px"
+                    style={{ background: `linear-gradient(90deg, transparent, ${p.color}80, transparent)` }}
+                  />
+                  <PillarScene id={p.id} accent={p.color} className="relative block h-auto w-full" />
+                </div>
                 <div className="flex items-center gap-3 text-sm text-grey">
                   <span className="h-2 w-2 rounded-sm" style={{ background: p.color }} aria-hidden />
                   <span className="font-medium text-bone">{p.title}</span>

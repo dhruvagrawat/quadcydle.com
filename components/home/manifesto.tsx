@@ -1,4 +1,5 @@
 import { allServices, manifesto, pillars, site } from "../../lib/site";
+import { LogoLattice } from "../art/brand-art";
 import { Reveal } from "../motion/reveal";
 
 /** Why we exist, plus four plain facts. */
@@ -13,7 +14,13 @@ export function Manifesto() {
   return (
     <section className="border-t border-line px-6 py-24 md:px-10 md:py-32">
       <div className="mx-auto grid max-w-site gap-12 md:grid-cols-[1fr_2fr]">
-        <p className="eyebrow">Why we exist</p>
+        <div>
+          <p className="eyebrow">Why we exist</p>
+          <div className="relative mt-10 hidden max-w-[32rem] md:block">
+            <div aria-hidden className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(139,156,247,0.14),transparent_65%)]" />
+            <LogoLattice className="relative w-full" />
+          </div>
+        </div>
         <div>
           <Reveal>
             <p className="text-2xl font-medium leading-snug tracking-[-0.02em] text-bone/90 md:text-4xl md:leading-[1.25]">

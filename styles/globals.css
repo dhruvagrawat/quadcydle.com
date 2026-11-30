@@ -191,3 +191,50 @@
     overflow-x: auto;
   }
 }
+
+/* ─── Illustration motion (components/art). All loops are slow and subtle, and
+   the reduced-motion rule above stops them for people who ask. ─────────── */
+@keyframes art-blink {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+@keyframes art-draw {
+  0% { stroke-dashoffset: var(--len, 400); }
+  45%, 85% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: var(--len, 400); }
+}
+@keyframes art-travel {
+  from { offset-distance: 0%; opacity: 0; }
+  10%, 85% { opacity: 1; }
+  to { offset-distance: 100%; opacity: 0; }
+}
+@keyframes art-in {
+  0%, 8% { opacity: 0; transform: translateY(6px); }
+  20%, 80% { opacity: 1; transform: translateY(0); }
+  92%, 100% { opacity: 0; transform: translateY(0); }
+}
+@keyframes art-type {
+  0%, 5% { transform: scaleX(0); }
+  30%, 85% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+@keyframes art-pulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(3); opacity: 0; }
+}
+@keyframes art-glint {
+  0%, 70%, 100% { fill-opacity: 0; }
+  80% { fill-opacity: 0.9; }
+}
+@keyframes art-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.art-blink { animation: art-blink 2.4s ease-in-out infinite; }
+.art-draw { stroke-dasharray: var(--len, 400); animation: art-draw 7s ease-in-out infinite; }
+.art-travel { offset-rotate: 0deg; animation: art-travel 3.2s linear infinite; }
+.art-in { animation: art-in 7s ease-out infinite both; }
+.art-type { transform-box: fill-box; transform-origin: left center; animation: art-type 7s ease-out infinite both; }
+.art-pulse { transform-box: fill-box; transform-origin: center; animation: art-pulse 2.4s ease-out infinite; }
+.art-glint { animation: art-glint 6s ease-in-out infinite; }
+.art-float { animation: art-float 5s ease-in-out infinite; }

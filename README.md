@@ -2,6 +2,10 @@
 
 The Quadcydle studio website — Next.js 14 (app router), Tailwind CSS, Framer Motion and Lenis smooth scrolling.
 
+**[▶ Live: quadcydle.com](https://quadcydle.com)**
+
+<img src="docs/demo.gif" alt="Quadcydle home page" width="100%" />
+
 ```bash
 npm install
 npm run dev      # http://localhost:3000
